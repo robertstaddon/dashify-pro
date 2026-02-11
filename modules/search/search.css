@@ -8,7 +8,7 @@
 	display: none;
 }
 
-.ab-icon::before {
+.dashify-search-menu-item .ab-icon::before {
 	content: "\f179";
 }
 
@@ -203,7 +203,7 @@ section:has(.result-list ul) + .section-divider {
 
 /* Utility classes */
 
-.hidden {
+.dashify-search-overlay.hidden {
 	display: none;
 }
 

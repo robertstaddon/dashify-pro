@@ -2,7 +2,7 @@
 Contributors: dashify
 Requires at least: 4.7
 Tested up to: 6.8
-Stable tag: 1.5.3
+Stable tag: 1.5.5
 Requires PHP: 7.0
 
 Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
@@ -12,12 +12,26 @@ Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds f
 ### Features
 
 - **Get the Dashify theme on more WooCommerce pages.** With Dashify Pro, the **product list** and **WooCommerce settings** are also styled. More pages coming soon! [Check out the roadmap for details](https://getdashify.com/roadmap/).
-- **Search for orders from anywhere the WordPress admin.** Dashify Pro adds a “search orders” button to the WordPress admin toolbar, allowing you to jump to an order by entering its ID from any admin page, or even while viewing the site when logged in. It also shows recent orders so you can jump to those quickly.
+- **Search for orders from anywhere in the WordPress admin.** Dashify Pro adds a “search orders” button to the WordPress admin toolbar in the backend, allowing you to jump to an order by entering its ID from any admin page. It also shows recent orders so you can jump to those quickly.
 - **Hide specific custom fields in orders and subscriptions.** You can mark custom fields as hidden, and then they won’t show in any order or subscription edit view.
 - **Sort order line items by SKU.** When packing orders with many items, this helps you find items faster if they’re also sorted by SKU in your warehouse or fulfillment center.
 - **Sort order line items by product menu order.** The items in a customer’s order can be sorted the same as they appear in the admin product list “Sorting” view and on the Shop page.
 
 == Changelog ==
+
+### 1.5.5 (2026-02-11)
+
+#### Improvements
+- Search orders shortcut is now **Ctrl+O** (Windows/Linux) or **⌘+O** (Mac) instead of Ctrl+K / ⌘+K.
+- Search orders appears only in the WordPress admin (backend) admin bar; it is no longer shown on the frontend when viewing the site.
+
+#### Bug fixes
+- Scoped the search overlay’s hidden state so the global `.hidden` class no longer affects other plugins. This fixes the MonsterInsights "Insights" link in the admin bar not working when Dashify Pro was enabled.
+
+### 1.5.4 (2026-02-11)
+
+#### Bug fixes
+- Fixed a JavaScript error on the frontend when logged in as an admin: the search script no longer throws "Cannot read properties of null (reading 'addEventListener')" when the search overlay is not in the DOM. The overlay is only output in the admin area, so on the frontend the script now safely skips attaching listeners to missing elements instead of throwing.
 
 ### 1.5.3 (2025-06-17)
 

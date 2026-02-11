@@ -7,9 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Dashify_Pro_Search {
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_files' ) );
-		// We also enqueue the scripts for the public side of WordPress because
-		// for logged in admins, the admin bar shows at the top there too.
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_files' ) );
 		add_action( 'admin_bar_menu', array( $this, 'add_search_to_admin_bar' ), 999 );
 		add_action( 'admin_footer', array( $this, 'echo_search_html' ) );
 		add_action( 'wp_ajax_dashify_search', array( $this, 'handle_search_query' ) );
@@ -44,6 +41,9 @@ class Dashify_Pro_Search {
 	}
 
 	public function add_search_to_admin_bar( WP_Admin_Bar $admin_bar ) {
+		if ( ! is_admin() ) {
+			return;
+		}
 		$admin_bar->add_menu(
 			array(
 				'id'    => 'dashify-search',

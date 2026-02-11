@@ -2,10 +2,10 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
- * Version: 1.5.3
- * Author: Dashify
+ * Version: 1.5.5
+ * Author: Abundant Designs
  * Requires Plugins: dashify, woocommerce
- * Update URI: https://account.getdashify.com/update
+ * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
  * Plugin URI: https://getdashify.com/releases?tab=pro
  */
 
@@ -26,7 +26,7 @@ require_once DASHIFY_PRO_PATH . 'modules/class-license.php';
 use Dashify_Pro\Modules;
 
 class Dashify_Pro {
-	const VERSION = '1.5.3';
+	const VERSION = '1.5.5';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
