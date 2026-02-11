@@ -1,0 +1,112 @@
+=== Dashify Pro ===
+Contributors: dashify
+Requires at least: 4.7
+Tested up to: 6.8
+Stable tag: 1.5.3
+Requires PHP: 7.0
+
+Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
+
+== Description ==
+
+### Features
+
+- **Get the Dashify theme on more WooCommerce pages.** With Dashify Pro, the **product list** and **WooCommerce settings** are also styled. More pages coming soon! [Check out the roadmap for details](https://getdashify.com/roadmap/).
+- **Search for orders from anywhere the WordPress admin.** Dashify Pro adds a “search orders” button to the WordPress admin toolbar, allowing you to jump to an order by entering its ID from any admin page, or even while viewing the site when logged in. It also shows recent orders so you can jump to those quickly.
+- **Hide specific custom fields in orders and subscriptions.** You can mark custom fields as hidden, and then they won’t show in any order or subscription edit view.
+- **Sort order line items by SKU.** When packing orders with many items, this helps you find items faster if they’re also sorted by SKU in your warehouse or fulfillment center.
+- **Sort order line items by product menu order.** The items in a customer’s order can be sorted the same as they appear in the admin product list “Sorting” view and on the Shop page.
+
+== Changelog ==
+
+### 1.5.3 (2025-06-17)
+
+#### Bug fixes
+- Adjust WooCommerce settings styling after recent WooCommerce update.
+
+### 1.5.2 (2025-05-15)
+
+#### Improvements
+- License status is cached, resulting in a faster admin load since Dashify Pro won’t have to constantly validate its license.
+- If the license server is ever down, Dashify Pro will assume a valid license so as to not disrupt your usage of Dashify Pro.
+
+### 1.5.1 (2025-03-14)
+
+#### Improvements
+- Added compatibility for TaxJar’s Sync Queue settings.
+- Previously after downloading a Dashify update, you may have had to perform a hard refresh to see changes. Now, CSS, JS, and other assets are cache busted upon update, so you’ll see changes right away if there are any.
+
+#### Bug fixes
+- Fixed too much text showing for the Dashify Search admin bar item in admin bar editors.
+- Fixed “View version x details” not showing for updates of Dashify Pro.
+
+#### Removed
+- The rounded top corners of the settings page were removed due to compatibility issues. If they’re reintroduced, they will be reintroduced across the entire admin.
+
+### 1.5.0 (2025-01-08)
+
+#### New features
+- The WooCommerce settings get the Dashify theme!
+
+#### Improvements
+- In the global search, you can search for orders by their full order number (works with plugins that add a prefix, suffix, or that set a custom number that’s different from the order ID).
+
+### 1.4.2 (2024-12-01)
+
+#### Improvements
+- Dashify Pro will only run when it’s needed, improving performance and load time.
+- Clicking “Show version details” for Dashify Pro in the plugins list will show a changelog.
+
+#### Bug fixes
+- Fixed “License settings” link in the plugins list not showing unless a license has already been entered.
+
+### 1.4.1 (2024-11-07)
+
+#### Bug fixes
+- Fixed line item menu order sort not sorting the values as true numbers, which caused some items to be out of place.
+
+### 1.4.0 (2024-10-30)
+
+*This update requires version 1.3.7 or above of the free version of Dashify.*
+
+#### New features
+- You can sort the line items in a customer’s order by the product “menu order”, meaning that in the order, they’ll be sorted the same as they are on the Shop page. There are options to show the items in ascending order, descending order, and no order—where the menu order number will be displayed, but the items won’t be sorted, so it can accommodate any workflow.
+
+### 1.3.1 (2024-09-12)
+
+#### Improvements
+- From the global search, find orders by customer name, email, phone, as well as by product SKUs within orders.
+- When the global search is opened, you can start typing right away—no need to click the search box.
+
+### 1.3.0 (2024-08-17)
+
+#### New features
+- The products list under **Products → All Products** has Dashify styles, just like the Orders list.
+
+#### Improvements
+- You can active a license on a staging site without it counting as a used license. If the license *did* count, please send us a message—we can add an exception for your hosting provider.
+
+#### Bug fixes
+- Prevent an error that made it appear as though something went wrong when saving the Dashify Pro settings when there is already an active, valid license.
+
+### 1.2.1 (2024-08-05)
+
+#### Bug fixes
+- Fixed the order line item SKU column not sorting when clicked on.
+
+### 1.2.0 (2024-07-20)
+
+#### New features
+- Hide custom fields that you don’t need to see across all orders and subscriptions. After choosing which fields to hide, they will not show in any order or subscription edit view.
+
+### 1.1.0 (2024-07-08)
+
+#### New features
+- Search for orders from anywhere in the WordPress admin with **Dashify Search**. Click a button in the WordPress admin toolbar, or use a shortcut, and a window opens where you can see recent orders and search all orders by ID.
+
+### 1.0.0 (2024-06-11)
+
+This is the first release of Dashify Pro!
+
+#### New features
+- When viewing an order, SKU is shown in column that you can sort, allowing for faster packing of physical goods, especially for orders with many items.

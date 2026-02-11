@@ -1,0 +1,149 @@
+/* This is the container for both the “Add custom field” button and the new
+configure button we’re adding. */
+div.add-custom-field {
+	display: flex;
+	justify-content: space-between;
+}
+
+/* The button */
+
+#dashify-pro-configure-custom-fields {
+	color: #555;
+	background: none;
+	border: none;
+	padding: 0.5rem;
+	display: flex;
+	gap: 0.25rem;
+	align-self: center;
+}
+
+#dashify-pro-configure-custom-fields:hover {
+	cursor: pointer;
+	background-color: #f0f0f1;
+	border-radius: 0.5rem;
+}
+
+#dashify-pro-configure-custom-fields > div {
+	display: flex;
+}
+
+#dashify-pro-configure-custom-fields svg {
+	height: 1rem;
+	width: 1rem;
+}
+
+/* The popup */
+
+.dashify-custom-fields-configuration-overlay {
+	position: fixed !important;
+	top: 0;
+	left: 0;
+	z-index: 9999;
+	display: flex;
+	height: 100vh !important;
+	width: 100vw !important;
+	background-color: #0003;
+	margin-left: -10px !important;
+}
+
+.dashify-custom-fields-configuration-modal {
+	margin: 0 auto !important;
+	margin-top: 8rem !important;
+	width: 90% !important;
+	height: fit-content !important;
+	max-width: 40rem;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	border-radius: 1rem !important;
+	box-shadow: 0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a !important;
+	background: #fff;
+	color: #444 !important;
+}
+
+.dashify-custom-fields-configuration-modal .header {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	background-color: #f3f3f3;
+	padding: 0 1rem;
+	border-top-left-radius: 1rem;
+	border-top-right-radius: 1rem;
+}
+
+.dashify-custom-fields-configuration-modal .header h2 {
+	font-size: 1rem;
+}
+
+.dashify-custom-fields-configuration-modal .header button[aria-label="Close"] {
+	height: 1.5rem;
+	width: 1.5rem;
+	background: none;
+	border: none;
+	border-radius: 0.5rem;
+	padding: 0.25rem;
+	display: flex;
+}
+
+.dashify-custom-fields-configuration-modal .header button[aria-label="Close"]:hover {
+	background: #e2e2e2;
+	cursor: pointer;
+}
+
+.dashify-custom-fields-configuration-modal .body {
+	padding: 1.25rem !important;
+}
+
+.dashify-custom-fields-configuration-modal p {
+	margin-top: 0;
+	margin-bottom: 1.25rem;
+}
+
+.dashify-custom-fields-configuration-modal ul {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.dashify-custom-fields-configuration-modal li {
+	background-color: #f0f0f1;
+	padding: 1rem;
+	margin-bottom: 0;
+	border-radius: 0.5rem;
+	display: flex;
+	justify-content: space-between;
+}
+
+.dashify-visibility-checkbox {
+	display: none !important;
+}
+
+.dashify-visibility-icon {
+	padding: 16px;
+	background: url("icons/hidden.svg") no-repeat left center;
+	background-size: contain;
+	cursor: pointer;
+}
+
+.dashify-visibility-checkbox:checked + .dashify-visibility-icon {
+	background-image: url("icons/visible.svg");
+}
+
+.dashify-custom-fields-configuration-modal .buttons {
+	display: flex;
+	gap: 0.5rem;
+	justify-content: right;
+	margin-top: 1.25rem;
+}
+
+/* Utilities */
+
+.hidden {
+	display: none;
+}
+
+.opacity-50 {
+	opacity: 0.5;
+}
