@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
- * Version: 1.5.5
+ * Version: 1.5.6
  * Author: Abundant Designs
  * Requires Plugins: dashify, woocommerce
  * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
@@ -21,12 +21,8 @@ if ( file_exists( $polyfill ) ) {
 	include_once $polyfill;
 }
 
-require_once DASHIFY_PRO_PATH . 'modules/class-license.php';
-
-use Dashify_Pro\Modules;
-
 class Dashify_Pro {
-	const VERSION = '1.5.5';
+	const VERSION = '1.5.6';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
@@ -36,19 +32,6 @@ class Dashify_Pro {
 		// If not viewing the admin, or if on the frontend and cannot see the
 		// admin bar, there’s no need to load Dashify.
 		if ( ! is_admin() && ! is_admin_bar_showing() ) {
-			return;
-		}
-
-		require_once DASHIFY_PRO_PATH . 'settings.php';
-		$settings = Dashify_Pro_Settings::get_instance();
-		$settings->init();
-
-		add_action(
-			'plugin_action_links_' . plugin_basename( __FILE__ ),
-			array( $this, 'plugin_action_links' )
-		);
-
-		if ( ! Modules\License::check_license() ) {
 			return;
 		}
 
@@ -74,14 +57,6 @@ class Dashify_Pro {
 
 		require_once DASHIFY_PRO_PATH . 'modules/wc-settings/wc-settings.php';
 		new Dashify_Pro_WC_Settings();
-	}
-
-	public function plugin_action_links( $links ) {
-		$settings_url = admin_url( 'admin.php?page=wc-settings&tab=dashify-pro' );
-		return array_merge(
-			array( "<a href=\"$settings_url\">License</a>" ),
-			$links
-		);
 	}
 
 	/**

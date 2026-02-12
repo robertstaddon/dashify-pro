@@ -2,7 +2,7 @@
 Contributors: dashify
 Requires at least: 4.7
 Tested up to: 6.8
-Stable tag: 1.5.5
+Stable tag: 1.5.6
 Requires PHP: 7.0
 
 Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
@@ -18,6 +18,11 @@ Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds f
 - **Sort order line items by product menu order.** The items in a customer’s order can be sorted the same as they appear in the admin product list “Sorting” view and on the Shop page.
 
 == Changelog ==
+
+### 1.5.6 (2026-02-11)
+
+#### Removed
+- The "Dashify Pro" settings tab (WooCommerce → Settings) and all license key functionality have been removed. The plugin no longer requires or checks a license; all Pro features are available as soon as the plugin is active. The "License" link under the plugin name on the Plugins screen has also been removed.
 
 ### 1.5.5 (2026-02-11)
 
