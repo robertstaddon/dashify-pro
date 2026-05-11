@@ -1,0 +1,24 @@
+/**
+ * WPML / WCML: product list header next to Dashify’s restyled subsubsub + search.
+ * Loads after Dashify theme’s dashify-table-styles.css (see product-list-restyle.php).
+ */
+
+/* Hide WPML language strip when Dashify search is expanded (matches .subsubsub collapse). */
+.dashify-orders-table-header-1:has(.expanded) .icl_subsubsub {
+	width: 0;
+	height: 0;
+	opacity: 0;
+}
+
+/* When WPML injects .icl_subsubsub, avoid .subsubsub consuming 100% width so the language row can breathe. */
+.dashify-orders-table-header-1:has(.icl_subsubsub) .subsubsub {
+	width: auto;
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.dashify-orders-table-header-1:has(.icl_subsubsub) .icl_subsubsub {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+}

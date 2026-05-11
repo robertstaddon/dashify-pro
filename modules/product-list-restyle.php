@@ -42,6 +42,13 @@ function dashify_product_list_restyle() {
 			array(),
 			filemtime( plugin_dir_path( DASHIFY_BASE_FILE ) . '/admin/css/dashify-table-styles.css' )
 		);
+
+		wp_enqueue_style(
+			'dashify_pro_product_list_wpml_header',
+			plugins_url( '/modules/product-table/product-list-wpml-header.css', DASHIFY_PRO_FILE ),
+			array( 'dashify_table_styles' ),
+			filemtime( plugin_dir_path( DASHIFY_PRO_FILE ) . '/modules/product-table/product-list-wpml-header.css' )
+		);
 	}
 }
 
