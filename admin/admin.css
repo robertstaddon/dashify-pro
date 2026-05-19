@@ -1,0 +1,38 @@
+/* Navigation — AME menu headings */
+
+#dashify-navigation a.ame-menu-heading-item {
+	width: 100%;
+}
+
+#dashify-navigation .ame-menu-heading-item .ame-mh-divider {
+	opacity: .5;
+}
+
+#dashify-navigation .ame-menu-heading-item .ame-mh-title {
+	text-align: center;
+}
+
+/* Navigation — menu icons */
+
+body #dashify-navigation .ame-has-custom-image-url .wp-menu-image,
+body #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
+	width: 15px;
+	height: 15px;
+	z-index: 1;
+}
+
+#dashify-navigation:has(.ame-has-custom-image-url) .dashify-menu-icon-title-container > img {
+	z-index: 1;
+}
+
+body #dashify-navigation .wp-menu-image {
+	margin-right: 0.35rem;
+	height: auto;
+	z-index: 1;
+}
+
+/* Orders table */
+
+body .dashify-orders-table-header-1:has(.expanded) + .dashify-filters {
+	overflow: visible;
+}

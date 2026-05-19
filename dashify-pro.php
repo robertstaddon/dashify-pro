@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
- * Version: 1.5.7
+ * Version: 1.5.8
  * Author: Abundant Designs
  * Requires Plugins: dashify, woocommerce
  * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
@@ -22,7 +22,7 @@ if ( file_exists( $polyfill ) ) {
 }
 
 class Dashify_Pro {
-	const VERSION = '1.5.7';
+	const VERSION = '1.5.8';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
@@ -38,6 +38,10 @@ class Dashify_Pro {
 		add_action(
 			'admin_enqueue_scripts',
 			array( $this, 'dashify_pro_additional_globals' )
+		);
+		add_action(
+			'admin_enqueue_scripts',
+			array( $this, 'enqueue_admin_styles' )
 		);
 
 		require_once DASHIFY_PRO_PATH . 'update.php';
@@ -57,6 +61,23 @@ class Dashify_Pro {
 
 		require_once DASHIFY_PRO_PATH . 'modules/wc-settings/wc-settings.php';
 		new Dashify_Pro_WC_Settings();
+	}
+
+	/**
+	 * Enqueues admin-wide styles when the Dashify theme is active.
+	 */
+	public function enqueue_admin_styles() {
+		if ( ! class_exists( 'Dashify_Base' ) || ! Dashify_Base::dashify_on() ) {
+			return;
+		}
+
+		$css_path = DASHIFY_PRO_PATH . 'admin/admin.css';
+		wp_enqueue_style(
+			'dashify_pro_admin_styles',
+			plugins_url( 'admin/admin.css', DASHIFY_PRO_FILE ),
+			array(),
+			file_exists( $css_path ) ? (string) filemtime( $css_path ) : self::VERSION
+		);
 	}
 
 	/**
