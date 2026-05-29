@@ -31,6 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const dashifySearch = {
+	searchRequestId: 0,
+	loadingHtml: '<div class="dashify-search-loading"><div class="dashify-loader"></div></div>',
 	/**
 	 * Determine whether to show command symbol (Mac) or Ctrl (others) and place
 	 * it in the search input.
@@ -103,12 +105,25 @@ const dashifySearch = {
 		}
 		const query = event.target.value;
 		if (query === '') {
+			dashifySearch.searchRequestId++;
 			resultList.innerHTML = '<p class="hint-text">You can search orders by customer name, email, phone, order ID, or product SKUs within an order.</p>';
 			return;
 		}
+		const requestId = ++dashifySearch.searchRequestId;
+		resultList.innerHTML = dashifySearch.loadingHtml;
 		const url = window['ajaxurl'] ? ajaxurl : dashify_ajaxurl;
-		const response = await fetch(`${url}?action=dashify_search&query=${event.target.value}`);
-		resultList.innerHTML = await response.text();
+		try {
+			const response = await fetch(`${url}?action=dashify_search&query=${encodeURIComponent(query)}`);
+			if (requestId !== dashifySearch.searchRequestId) {
+				return;
+			}
+			resultList.innerHTML = await response.text();
+		} catch {
+			if (requestId !== dashifySearch.searchRequestId) {
+				return;
+			}
+			resultList.innerHTML = '<p class="hint-text">Search failed. Please try again.</p>';
+		}
 	},
 
 	debounce: function (func, wait) {
