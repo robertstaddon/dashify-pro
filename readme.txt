@@ -2,7 +2,7 @@
 Contributors: dashify
 Requires at least: 4.7
 Tested up to: 6.8
-Stable tag: 1.5.9
+Stable tag: 1.5.18
 Requires PHP: 7.0
 
 Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
@@ -18,6 +18,47 @@ Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds f
 - **Sort order line items by product menu order.** The items in a customer’s order can be sorted the same as they appear in the admin product list “Sorting” view and on the Shop page.
 
 == Changelog ==
+
+### 1.5.18 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro table actions: move `#ac-table-actions` into the page header action bar so Edit columns, Export, and Inline Edit stay visible without horizontal scrolling.
+
+### 1.5.17 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro Inline Edit: run the toggle bridge from the smart filters bundle (the separate script used a wrong ACP handle and never loaded) and relocate `#ac-table-actions` into the visible Dashify table header.
+
+### 1.5.16 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro Inline Edit: load the bridge script after the smart filters bundle so the toggle reliably appears on Dashify list tables.
+
+### 1.5.15 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro Smart Filtering: “Clear filters” now clears ACP custom filter rules (via ACP clear control, chip removal, or URL fallback) and unhides the ACP filter mount inside Dashify’s filter bar.
+- Admin Columns Pro Inline Edit: the toggle bridge now loads reliably after ACP editing scripts register and restores the button even when ACP initializes before Dashify Pro.
+
+### 1.5.13 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro Inline Edit: the toggle is restored on Dashify list tables by relocating ACP table actions into the visible table header.
+
+### 1.5.12 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro Smart Filtering: pressing Enter in the filter value field now applies the filter, and clicking the chip remove button correctly clears the filter.
+
+### 1.5.11 (2026-06-27)
+
+#### Bug fixes
+- Admin Columns Pro Smart Filtering now applies correctly on Dashify list tables by submitting filters when a rule is confirmed or removed, and clearing ACP rules when “Clear filters” is used.
+
+### 1.5.10 (2026-06-27)
+
+#### Improvements
+- Admin Columns Pro Smart Filtering: restyled the “Add Filter” control and active filter chips on Dashify list tables to match the Shopify-style filter pills.
 
 ### 1.5.9 (2026-05-29)
 

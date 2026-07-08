@@ -1,0 +1,124 @@
+/**
+ * Admin Columns Pro table actions — Dashify page header overrides.
+ * Placed in .dashify-page-actions so actions stay visible (not pushed off-screen
+ * by the full-width search bar in .dashify-orders-table-header-1).
+ */
+
+.dashify-page-top:has(.ac-table-actions) .dashify-page-actions {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.dashify-page-actions .ac-table-actions {
+	display: flex !important;
+	align-items: center;
+	float: none;
+	margin: 0 0.25rem 0 0;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.dashify-page-actions .ac-table-actions.-init {
+	display: flex !important;
+}
+
+.dashify-page-actions .ac-table-actions-buttons {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.375rem;
+	border: none;
+	height: 32px;
+}
+
+.dashify-page-actions .ac-table-button {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 2rem !important;
+	min-height: 2rem !important;
+	padding: 0 0.75rem !important;
+	border: none !important;
+	border-radius: 0.5rem !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	color: #303030 !important;
+	font-size: 0.875rem !important;
+	font-weight: 550 !important;
+	line-height: 1.25rem !important;
+	box-shadow: var(--light-bevel) !important;
+	cursor: pointer;
+	text-decoration: none !important;
+	vertical-align: middle;
+}
+
+.dashify-page-actions .ac-table-button:hover,
+.dashify-page-actions .ac-table-button:focus {
+	background-color: #0000000d !important;
+	color: #303030 !important;
+	box-shadow: var(--light-bevel) !important;
+	outline: none;
+}
+
+.dashify-page-actions .ac-table-button:active {
+	box-shadow: var(--light-bevel-active) !important;
+	background-color: #f7f7f7 !important;
+}
+
+.dashify-page-actions .ac-table-button.-active {
+	background-color: #00000014 !important;
+}
+
+.dashify-page-actions .ac-table-button.inline-edit-button {
+	gap: 0.375rem;
+}
+
+.dashify-page-actions .ac-table-button.inline-edit-button > div {
+	transform: scale(0.85);
+	margin: 0;
+	pointer-events: none;
+}
+
+/* Fallback when the page header is unavailable. */
+.dashify-orders-table-header-1:has(.ac-table-actions) {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.dashify-orders-table-header-1:has(.ac-table-actions) .subsubsub {
+	width: auto;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.dashify-orders-table-header-1:has(.ac-table-actions) .dashify-search {
+	width: auto;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.dashify-orders-table-header-1:has(.ac-table-actions) .dashify-search:not(.expanded) {
+	width: 64px;
+	flex: 0 0 64px;
+	min-width: 64px;
+}
+
+.dashify-orders-table-header-1 .ac-table-actions {
+	display: flex !important;
+	align-items: center;
+	float: none;
+	margin: 0 0 0 auto;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.dashify-orders-table-header-1 .ac-table-actions-buttons {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.375rem;
+}

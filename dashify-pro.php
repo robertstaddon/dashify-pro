@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
- * Version: 1.5.9
+ * Version: 1.5.18
  * Author: Abundant Designs
  * Requires Plugins: dashify, woocommerce
  * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
@@ -22,7 +22,7 @@ if ( file_exists( $polyfill ) ) {
 }
 
 class Dashify_Pro {
-	const VERSION = '1.5.9';
+	const VERSION = '1.5.18';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
@@ -42,6 +42,15 @@ class Dashify_Pro {
 		add_action(
 			'admin_enqueue_scripts',
 			array( $this, 'enqueue_admin_styles' )
+		);
+		add_action(
+			'admin_enqueue_scripts',
+			array( $this, 'enqueue_acp_smart_filter_styles' ),
+			20
+		);
+		add_action(
+			'ac/table_scripts/editing',
+			array( $this, 'enqueue_acp_inline_edit_bridge' )
 		);
 
 		require_once DASHIFY_PRO_PATH . 'update.php';
@@ -76,6 +85,77 @@ class Dashify_Pro {
 			'dashify_pro_admin_styles',
 			plugins_url( 'admin/admin.css', DASHIFY_PRO_FILE ),
 			array(),
+			file_exists( $css_path ) ? (string) filemtime( $css_path ) : self::VERSION
+		);
+	}
+
+	/**
+	 * Restyles Admin Columns Pro Smart Filtering and bridges filter submit for Dashify.
+	 */
+	public function enqueue_acp_smart_filter_styles() {
+		if ( ! class_exists( 'Dashify_Base' ) || ! Dashify_Base::dashify_on() ) {
+			return;
+		}
+
+		if ( ! wp_style_is( 'dashify_table_styles', 'queue' ) && ! wp_style_is( 'dashify_table_styles', 'enqueued' ) ) {
+			return;
+		}
+
+		$style_deps = array( 'dashify_table_styles' );
+		if ( wp_style_is( 'aca-search-table-css', 'registered' ) ) {
+			$style_deps[] = 'aca-search-table-css';
+		}
+
+		$css_path = DASHIFY_PRO_PATH . 'modules/product-table/acp-smart-filters.css';
+		wp_enqueue_style(
+			'dashify_pro_acp_smart_filters',
+			plugins_url( 'modules/product-table/acp-smart-filters.css', DASHIFY_PRO_FILE ),
+			$style_deps,
+			file_exists( $css_path ) ? (string) filemtime( $css_path ) : self::VERSION
+		);
+
+		$script_deps = array( 'dashify_table_script' );
+		if ( wp_script_is( 'aca-search-table-js', 'registered' ) ) {
+			$script_deps[] = 'aca-search-table-js';
+		}
+
+		$js_path = DASHIFY_PRO_PATH . 'modules/product-table/acp-smart-filters.js';
+		$inline_edit_deps = $script_deps;
+		if ( wp_script_is( 'acp-editing-table', 'registered' ) ) {
+			$inline_edit_deps[] = 'acp-editing-table';
+		}
+
+		wp_enqueue_script(
+			'dashify_pro_acp_smart_filters',
+			plugins_url( 'modules/product-table/acp-smart-filters.js', DASHIFY_PRO_FILE ),
+			$inline_edit_deps,
+			file_exists( $js_path ) ? (string) filemtime( $js_path ) : self::VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Restores Admin Columns Pro Inline Edit toggle on Dashify list tables.
+	 */
+	public function enqueue_acp_inline_edit_bridge() {
+		if ( ! class_exists( 'Dashify_Base' ) || ! Dashify_Base::dashify_on() ) {
+			return;
+		}
+
+		if ( ! wp_style_is( 'dashify_table_styles', 'queue' ) && ! wp_style_is( 'dashify_table_styles', 'enqueued' ) ) {
+			return;
+		}
+
+		$style_deps = array( 'dashify_table_styles' );
+		if ( wp_style_is( 'acp-editing-table-css', 'registered' ) ) {
+			$style_deps[] = 'acp-editing-table-css';
+		}
+
+		$css_path = DASHIFY_PRO_PATH . 'modules/product-table/acp-inline-edit.css';
+		wp_enqueue_style(
+			'dashify_pro_acp_inline_edit',
+			plugins_url( 'modules/product-table/acp-inline-edit.css', DASHIFY_PRO_FILE ),
+			$style_deps,
 			file_exists( $css_path ) ? (string) filemtime( $css_path ) : self::VERSION
 		);
 	}

@@ -1,0 +1,247 @@
+/**
+ * Admin Columns Pro Smart Filtering — Dashify filter bar overrides.
+ * Scoped to .dashify-filters on Dashify-themed list tables.
+ */
+
+/* ACP mounts Smart Filtering into #ac-s, which Dashify hides with inline styles. */
+
+.dashify-filters #ac-s {
+	display: flex !important;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.dashify-filters .ac-clear-filters {
+	display: inline-flex !important;
+	align-items: center;
+	margin: 0;
+	padding: 0 0.5rem;
+	height: 1.5rem;
+	border-radius: 0.5rem;
+	color: #303030;
+	text-decoration: none;
+	font-size: inherit;
+	line-height: 1.5rem;
+}
+
+.dashify-filters .ac-clear-filters:hover,
+.dashify-filters .ac-clear-filters:focus {
+	color: #000;
+	outline: none;
+}
+
+/* Container alignment */
+
+.dashify-filters .acp-smartfilters {
+	align-items: center;
+}
+
+.dashify-filters .acp-smartfilters__add {
+	margin-bottom: 0;
+	margin-right: 0;
+}
+
+.dashify-filters .acp-smartfilters__filters {
+	padding: 0;
+	margin-right: 0;
+}
+
+/* Add Filter trigger — match Dashify filter pills */
+
+.dashify-filters .acp-smartfilters__add__group .button {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 1.5rem !important;
+	min-height: 1.5rem !important;
+	padding: 0 0.5rem !important;
+	border: 1px dashed #e3e3e3 !important;
+	border-radius: 0.5rem !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	color: #303030 !important;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 1.5rem !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+.dashify-filters .acp-smartfilters__add__group .button:hover,
+.dashify-filters .acp-smartfilters__add__group .button:focus {
+	border-style: solid !important;
+	border-color: #e3e3e3 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	color: #303030 !important;
+	box-shadow: none !important;
+	outline: none;
+}
+
+.dashify-filters .acp-smartfilters__add__group .button:active {
+	transform: none;
+}
+
+/* Split button: Add Filter + saved segments toggle */
+
+.dashify-filters .acp-smartfilters__add.-has-segments .acui-dropdown-trigger .button {
+	border-top-right-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+	border-right: none !important;
+	padding-right: 0.375rem !important;
+}
+
+.dashify-filters .acp-smartfilters__add.-has-segments .acp-segments__toggle {
+	border-top-left-radius: 0 !important;
+	border-bottom-left-radius: 0 !important;
+	border-left: 1px dashed #e3e3e3 !important;
+	padding-left: 0.375rem !important;
+	padding-right: 0.375rem !important;
+	min-width: 1.5rem;
+}
+
+.dashify-filters .acp-smartfilters__add.-has-segments .acp-segments__toggle:hover,
+.dashify-filters .acp-smartfilters__add.-has-segments .acp-segments__toggle:focus {
+	border-left-style: solid !important;
+}
+
+.dashify-filters .acp-smartfilters__add.-has-segments .acp-segments__toggle::before {
+	color: #303030;
+	transform: none;
+}
+
+/* Active ACP smart filter chips */
+
+.dashify-filters .acp-smartfilters-filter {
+	height: 1.5rem !important;
+	min-height: 1.5rem !important;
+	margin-bottom: 0;
+	margin-right: 0.25rem;
+	padding: 0 0.375rem 0 0.5rem !important;
+	column-gap: 0;
+	border: 1px dashed #e3e3e3 !important;
+	border-radius: 0.5rem !important;
+	background: transparent !important;
+	color: #303030;
+	font-weight: 550;
+	box-shadow: none !important;
+}
+
+.dashify-filters .acp-smartfilters-filter:hover {
+	border-style: solid !important;
+}
+
+.dashify-filters .acp-smartfilters-filter:focus {
+	border-color: #e3e3e3 !important;
+	box-shadow: none !important;
+	outline: none;
+}
+
+.dashify-filters .acp-smartfilters-filter.-compact {
+	border-color: #e3e3e3 !important;
+	background: transparent !important;
+}
+
+.dashify-filters .acp-smartfilters-filter select,
+.dashify-filters .acp-smartfilters-filter input {
+	height: 1.25rem !important;
+	min-height: 1.25rem !important;
+	max-height: 1.25rem !important;
+	line-height: 1;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #303030;
+}
+
+.dashify-filters .acp-smartfilters-filter__operator.-highlight {
+	color: #303030 !important;
+}
+
+.dashify-filters .acp-smartfilters-filter__delete {
+	position: relative;
+	z-index: 1;
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1rem;
+	min-height: 1rem;
+	padding: 0;
+	border: none !important;
+	background: transparent !important;
+	color: #303030 !important;
+	opacity: 0.6;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.dashify-filters .acp-smartfilters-filter__delete .dashicons {
+	pointer-events: none;
+}
+
+.dashify-filters .acp-smartfilters-filter__delete:hover,
+.dashify-filters .acp-smartfilters-filter__delete:focus {
+	color: #000 !important;
+	opacity: 1;
+}
+
+.dashify-filters .acp-smartfilters-filter__button.-confirm {
+	background: #303030 !important;
+	border: none !important;
+	border-radius: 0.375rem !important;
+	color: #fff !important;
+}
+
+.dashify-filters .acp-smartfilters-value-group {
+	background: transparent !important;
+	height: 1.25rem !important;
+}
+
+.dashify-filters .acp-smartfilters-value-group input {
+	border: 0.5px solid #e3e3e3 !important;
+	border-radius: 0.25rem !important;
+}
+
+.dashify-filters .acp-smartfilters-value-group__sep {
+	border-color: #e3e3e3 !important;
+	height: 1.25rem;
+}
+
+/* Add Filter dropdown panel */
+
+.dashify-filters .acui-dropdown-menu,
+.dashify-filters .acp-smartfilters__add .acui-dropdown-menu {
+	border: none !important;
+	border-radius: 0.75rem !important;
+	background-color: #fff !important;
+	padding: 0.5rem 0.75rem 0.375rem !important;
+	box-shadow: 0 0.25rem 0.375rem -0.125rem #1a1a1a33 !important;
+}
+
+.dashify-filters .acp-smartfilters__search {
+	padding: 0 0 0.375rem !important;
+}
+
+.dashify-filters .acp-smartfilters__search input {
+	width: 100%;
+	padding: 0.25rem 0.5rem 0.25rem 1.75rem !important;
+	border: 0.5px solid #a8a8a8 !important;
+	border-radius: 0.5rem !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	color: #303030;
+}
+
+.dashify-filters .acp-smartfilters__search input:focus {
+	border-color: #303030 !important;
+	outline: none;
+	box-shadow: none !important;
+}
+
+.dashify-filters .acp-smartfilters__search::after {
+	color: #616161 !important;
+}
