@@ -4,12 +4,25 @@
 	width: 100%;
 }
 
+#dashify-navigation > ul {
+	padding-left: 0;
+}
+
 #dashify-navigation .ame-menu-heading-item .ame-mh-divider {
+	flex-grow: 1;
+	border-top-width: 1px;
+	border-top-style: solid;
+	border-color: currentColor;
 	opacity: .5;
 }
 
 #dashify-navigation .ame-menu-heading-item .ame-mh-title {
+	flex-grow: 1;
 	text-align: center;
+}
+
+#dashify-navigation .dashify-submenu {
+	padding-left: 0;
 }
 
 /* Navigation — menu icons */
@@ -23,6 +36,10 @@ body #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
 
 #dashify-navigation:has(.ame-has-custom-image-url) .dashify-menu-icon-title-container > img {
 	z-index: 1;
+}
+
+.toplevel_page_flowmattic img.dashify-menu-chevron {
+	width: 10px;
 }
 
 body #dashify-navigation .wp-menu-image {
