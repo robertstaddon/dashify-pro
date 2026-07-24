@@ -38,7 +38,10 @@ body #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
 	z-index: 1;
 }
 
-.toplevel_page_flowmattic img.dashify-menu-chevron {
+body.toplevel_page_flowmattic img {
+	width: 15px;
+}
+body.toplevel_page_flowmattic img.dashify-menu-chevron {
 	width: 10px;
 }
 
