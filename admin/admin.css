@@ -38,10 +38,11 @@ body #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
 	z-index: 1;
 }
 
-body.toplevel_page_flowmattic img {
+body.toplevel_page_flowmattic .menu-top img { /* Override regular images on FLowmattic page */
 	width: 15px;
 }
-body.toplevel_page_flowmattic img.dashify-menu-chevron {
+body.toplevel_page_flowmattic .menu-top img.dashify-menu-chevron, /* Override Chevron width on Flowmattic page */
+body .toplevel_page_flowmattic img.dashify-menu-chevron { /* Override Chevron width on regular pages*/
 	width: 10px;
 }
 
