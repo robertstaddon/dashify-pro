@@ -32,6 +32,7 @@ body #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
 	width: 15px;
 	height: 15px;
 	z-index: 1;
+	vertical-align: top;
 }
 
 #dashify-navigation:has(.ame-has-custom-image-url) .dashify-menu-icon-title-container > img {
