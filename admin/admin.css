@@ -42,6 +42,34 @@ body #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
 	width: 10px;
 }
 
+/* Compatibility: Divi Engine Loop Extender
+ * Their `.toplevel_page_divi-engine img` rule is meant for the Divi Engine
+ * menu icon, but WordPress also puts that class on <body> for that screen,
+ * which absolute-positions every image in the Dashify nav. */
+body.toplevel_page_divi-engine #dashify-navigation img {
+	position: static;
+	left: auto;
+	max-width: none;
+	width: auto;
+	height: auto;
+}
+
+body.toplevel_page_divi-engine #dashify-navigation .wp-menu-image,
+body.toplevel_page_divi-engine #dashify-navigation .wp-menu-image img {
+	width: 15px;
+	height: 15px;
+}
+
+body.toplevel_page_divi-engine #dashify-navigation .dashify-menu-icon-title-container > img:not(.dashify-menu-chevron) {
+	width: 15px;
+	height: 18px;
+}
+
+body.toplevel_page_divi-engine #dashify-navigation img.dashify-menu-chevron {
+	width: 10px;
+	height: 10px;
+}
+
 body #dashify-navigation .wp-menu-image {
 	margin-right: 0.35rem;
 	height: auto;
