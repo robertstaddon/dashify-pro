@@ -1,13 +1,12 @@
 <?php
 /**
- * Keep the order Timeline at the bottom of the main column.
+ * Keep Dashify's order edit columns in place for each view.
  *
- * WooCommerce registers order notes in the side column. Dashify stores a
- * per-user metabox order and removes the Timeline drag handle, so a user whose
- * saved order still lists that box in the sidebar cannot drag it back.
- * WordPress reapplies that saved order inside do_meta_boxes(), which would
- * undo a one-time move. Adjust the box while the order screen is built, and
- * drop it from the saved order WordPress is already reading. No extra queries.
+ * WooCommerce registers the customer card in the main column and order notes
+ * in the sidebar. Dashify writes a per-user metabox order only on activation,
+ * when that user turns Dashify on, or during a one-time migration. WordPress
+ * reapplies that saved order in do_meta_boxes(), so place these boxes while
+ * the screen is built and drop them from the order WordPress is already reading.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,8 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Dashify_Pro_Order_Timeline {
-	const BOX_ID = 'woocommerce-order-notes';
-
 	/**
 	 * Order and subscription edit screens, legacy and HPOS.
 	 *
@@ -27,6 +24,32 @@ class Dashify_Pro_Order_Timeline {
 		'woocommerce_page_wc-orders',
 		'shop_subscription',
 		'woocommerce_page_wc-orders--shop_subscription',
+	);
+
+	/**
+	 * "high" renders before a saved order, so the customer card stays at the
+	 * top of the sidebar. "low" in "advanced" renders after the main column.
+	 * Subscription data is prepended after order data, so it sits above it
+	 * when both boxes exist.
+	 *
+	 * @var array<string, array{context: string, priority: string, position: string}>
+	 */
+	const PLACEMENTS = array(
+		'woocommerce-order-notes'       => array(
+			'context'  => 'advanced',
+			'priority' => 'low',
+			'position' => 'append',
+		),
+		'woocommerce-order-data'        => array(
+			'context'  => 'side',
+			'priority' => 'high',
+			'position' => 'prepend',
+		),
+		'woocommerce-subscription-data' => array(
+			'context'  => 'side',
+			'priority' => 'high',
+			'position' => 'prepend',
+		),
 	);
 
 	public function __construct() {
@@ -45,12 +68,12 @@ class Dashify_Pro_Order_Timeline {
 		foreach ( self::SCREEN_IDS as $screen_id ) {
 			add_action(
 				'add_meta_boxes_' . $screen_id,
-				array( $this, 'move_timeline_meta_box' ),
+				array( $this, 'place_order_meta_boxes' ),
 				1000
 			);
 			add_filter(
 				'get_user_option_meta-box-order_' . $screen_id,
-				array( $this, 'keep_timeline_out_of_saved_columns' )
+				array( $this, 'omit_placed_boxes_from_saved_columns' )
 			);
 		}
 	}
@@ -59,30 +82,17 @@ class Dashify_Pro_Order_Timeline {
 	 * Administrators and shop managers are the roles that edit orders.
 	 */
 	private static function is_administrator_or_shop_manager() {
-		$user = wp_get_current_user();
-
-		if ( ! $user instanceof WP_User ) {
-			return false;
-		}
-
 		return (bool) array_intersect(
 			array( 'administrator', 'shop_manager' ),
-			(array) $user->roles
+			(array) wp_get_current_user()->roles
 		);
 	}
 
 	/**
-	 * Park the Timeline at the bottom of the main column.
-	 *
-	 * That column renders the "normal" context, then "advanced". Lowest priority
-	 * in "advanced" is after order items and after any other advanced boxes.
+	 * Move the customer card to the top of the sidebar and the Timeline to the bottom of the main column.
 	 */
-	public function move_timeline_meta_box() {
+	public function place_order_meta_boxes() {
 		$screen_id = substr( (string) current_filter(), strlen( 'add_meta_boxes_' ) );
-
-		if ( ! in_array( $screen_id, self::SCREEN_IDS, true ) ) {
-			return;
-		}
 
 		global $wp_meta_boxes;
 
@@ -90,7 +100,7 @@ class Dashify_Pro_Order_Timeline {
 			return;
 		}
 
-		$box = null;
+		$found = array();
 
 		foreach ( $wp_meta_boxes[ $screen_id ] as $context => $priorities ) {
 			if ( ! is_array( $priorities ) ) {
@@ -98,56 +108,92 @@ class Dashify_Pro_Order_Timeline {
 			}
 
 			foreach ( $priorities as $priority => $boxes ) {
-				if ( ! is_array( $boxes ) || ! isset( $boxes[ self::BOX_ID ] ) || ! is_array( $boxes[ self::BOX_ID ] ) ) {
+				if ( ! is_array( $boxes ) ) {
 					continue;
 				}
 
-				$box = $boxes[ self::BOX_ID ];
-				unset( $wp_meta_boxes[ $screen_id ][ $context ][ $priority ][ self::BOX_ID ] );
-				break 2;
+				foreach ( array_keys( self::PLACEMENTS ) as $box_id ) {
+					if ( empty( $boxes[ $box_id ] ) || ! is_array( $boxes[ $box_id ] ) ) {
+						continue;
+					}
+
+					$found[ $box_id ] = $boxes[ $box_id ];
+					unset( $wp_meta_boxes[ $screen_id ][ $context ][ $priority ][ $box_id ] );
+				}
 			}
 		}
 
-		if ( ! is_array( $box ) ) {
-			return;
-		}
+		foreach ( self::PLACEMENTS as $box_id => $placement ) {
+			if ( empty( $found[ $box_id ] ) ) {
+				continue;
+			}
 
-		$wp_meta_boxes[ $screen_id ]['advanced']['low'][ self::BOX_ID ] = $box;
+			$this->place_box( $screen_id, $box_id, $found[ $box_id ], $placement );
+		}
 	}
 
 	/**
-	 * Stop do_meta_boxes() from moving the Timeline back to a saved column.
+	 * Stop do_meta_boxes() from moving these boxes back to a saved column.
 	 *
 	 * @param mixed $layout Saved metabox order for this screen.
 	 * @return mixed
 	 */
-	public function keep_timeline_out_of_saved_columns( $layout ) {
+	public function omit_placed_boxes_from_saved_columns( $layout ) {
 		if ( ! is_array( $layout ) ) {
 			return $layout;
 		}
 
+		$box_ids = array_keys( self::PLACEMENTS );
+
 		foreach ( $layout as $context => $ids ) {
-			if ( ! is_string( $ids ) || false === strpos( $ids, self::BOX_ID ) ) {
+			if ( ! is_string( $ids ) ) {
 				continue;
 			}
 
-			$layout[ $context ] = $this->remove_box_id( $ids );
+			$layout[ $context ] = $this->remove_box_ids( $ids, $box_ids );
 		}
 
 		return $layout;
 	}
 
 	/**
-	 * @param string $ids Comma-separated metabox ids.
+	 * @param string $screen_id Screen id.
+	 * @param string $box_id    Metabox id.
+	 * @param array  $box       Metabox args.
+	 * @param array  $placement Context, priority, and position.
+	 */
+	private function place_box( $screen_id, $box_id, $box, $placement ) {
+		global $wp_meta_boxes;
+
+		$context  = $placement['context'];
+		$priority = $placement['priority'];
+		$slot     = array();
+
+		if ( isset( $wp_meta_boxes[ $screen_id ][ $context ][ $priority ] ) && is_array( $wp_meta_boxes[ $screen_id ][ $context ][ $priority ] ) ) {
+			$slot = $wp_meta_boxes[ $screen_id ][ $context ][ $priority ];
+		}
+
+		if ( 'prepend' === $placement['position'] ) {
+			$slot = array( $box_id => $box ) + $slot;
+		} else {
+			$slot[ $box_id ] = $box;
+		}
+
+		$wp_meta_boxes[ $screen_id ][ $context ][ $priority ] = $slot;
+	}
+
+	/**
+	 * @param string   $ids     Comma-separated metabox ids.
+	 * @param string[] $box_ids Ids to remove.
 	 * @return string
 	 */
-	private function remove_box_id( $ids ) {
+	private function remove_box_ids( $ids, $box_ids ) {
 		$kept = array();
 
 		foreach ( explode( ',', $ids ) as $id ) {
 			$id = trim( $id );
 
-			if ( '' === $id || self::BOX_ID === $id ) {
+			if ( '' === $id || in_array( $id, $box_ids, true ) ) {
 				continue;
 			}
 
