@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
- * Version: 1.5.24
+ * Version: 1.5.25
  * Author: Abundant Designs
  * Requires Plugins: dashify, woocommerce
  * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
@@ -22,7 +22,7 @@ if ( file_exists( $polyfill ) ) {
 }
 
 class Dashify_Pro {
-	const VERSION = '1.5.24';
+	const VERSION = '1.5.25';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
@@ -46,6 +46,11 @@ class Dashify_Pro {
 		add_action(
 			'admin_enqueue_scripts',
 			array( $this, 'enqueue_acp_smart_filter_styles' ),
+			20
+		);
+		add_action(
+			'admin_enqueue_scripts',
+			array( $this, 'enqueue_list_screen_options' ),
 			20
 		);
 		add_action(
@@ -138,6 +143,36 @@ class Dashify_Pro {
 			'dashify_pro_acp_smart_filters',
 			plugins_url( 'modules/product-table/acp-smart-filters.js', DASHIFY_PRO_FILE ),
 			$inline_edit_deps,
+			file_exists( $js_path ) ? (string) filemtime( $js_path ) : self::VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Shows WordPress Screen Options (columns and pagination) on Dashify list tables.
+	 */
+	public function enqueue_list_screen_options() {
+		if ( ! class_exists( 'Dashify_Base' ) || ! Dashify_Base::dashify_on() ) {
+			return;
+		}
+
+		if ( ! wp_style_is( 'dashify_table_styles', 'queue' ) && ! wp_style_is( 'dashify_table_styles', 'enqueued' ) ) {
+			return;
+		}
+
+		$css_path = DASHIFY_PRO_PATH . 'modules/list-table/screen-options.css';
+		wp_enqueue_style(
+			'dashify_pro_list_screen_options',
+			plugins_url( 'modules/list-table/screen-options.css', DASHIFY_PRO_FILE ),
+			array( 'dashify_table_styles' ),
+			file_exists( $css_path ) ? (string) filemtime( $css_path ) : self::VERSION
+		);
+
+		$js_path = DASHIFY_PRO_PATH . 'modules/list-table/screen-options.js';
+		wp_enqueue_script(
+			'dashify_pro_list_screen_options',
+			plugins_url( 'modules/list-table/screen-options.js', DASHIFY_PRO_FILE ),
+			array( 'dashify_table_script' ),
 			file_exists( $js_path ) ? (string) filemtime( $js_path ) : self::VERSION,
 			true
 		);

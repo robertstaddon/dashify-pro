@@ -5,6 +5,8 @@
  */
 const dashifyAcpSmartFiltersInit = () => {
 	dashifyAcpSmartFilterBridge();
+	dashifyAcpColumnFilterBridge();
+	dashifyHookDashifyClearFiltersForAcp();
 	dashifyAcpInlineEditBridge();
 };
 
@@ -21,6 +23,77 @@ function dashifyAcpSmartFilterBridge() {
 	waitForElement('.dashify-filters .acp-smartfilters').then(() => {
 		dashifyBindAcpFilterSubmitTriggers();
 		dashifyHookDashifyClearFiltersForAcp();
+	});
+}
+
+function dashifyAcpColumnFilterBridge() {
+	waitForElement('.dashify-filters').then(() => {
+		dashifyBindAcpColumnFilterSubmit();
+	});
+}
+
+let dashifyAcpColumnFilterSubmitTimer = 0;
+
+function dashifyScheduleAcpColumnFilterSubmit() {
+	window.clearTimeout(dashifyAcpColumnFilterSubmitTimer);
+	dashifyAcpColumnFilterSubmitTimer = window.setTimeout(() => {
+		dashifyAcpColumnFilterSubmitTimer = 0;
+		dashifySubmitListTableFilters();
+	}, 0);
+}
+
+function dashifyBindAcpColumnFilterSubmit() {
+	const filters = document.querySelector('.dashify-filters');
+	if (!filters || filters.dataset.dashifyAcpColumnFiltersBound) {
+		return;
+	}
+
+	filters.dataset.dashifyAcpColumnFiltersBound = '1';
+
+	filters.addEventListener('click', (event) => {
+		const container = event.target.closest('.acp-filter-container');
+		if (!container) {
+			return;
+		}
+
+		const option = event.target.closest('.list-item, .item');
+		if (option?.matches('.not-selectable') || option?.querySelector('.not-selectable') || event.target.closest('.item.not-selectable')) {
+			return;
+		}
+
+		if (!option && !event.target.closest('.clear-select, .multi-item-clear')) {
+			return;
+		}
+
+		dashifyScheduleAcpColumnFilterSubmit();
+	});
+
+	filters.addEventListener('keydown', (event) => {
+		if (event.key !== 'Enter' || !event.target.closest('.acp-filter-container .svelte-select')) {
+			return;
+		}
+
+		event.preventDefault();
+		dashifyScheduleAcpColumnFilterSubmit();
+	});
+
+	filters.addEventListener('change', (event) => {
+		if (!event.target.closest('.acp-filter-container') || event.target.closest('.svelte-select')) {
+			return;
+		}
+
+		dashifyScheduleAcpColumnFilterSubmit();
+	});
+}
+
+function dashifyHasAcpColumnFilterValues() {
+	return Array.from(document.querySelectorAll('.dashify-filters .acp-filter-container input')).some((input) => input.value !== '');
+}
+
+function dashifyClearAcpColumnFilters() {
+	document.querySelectorAll('.dashify-filters .acp-filter-container input').forEach((input) => {
+		input.value = '';
+		input.disabled = true;
 	});
 }
 
@@ -172,7 +245,15 @@ function dashifyClearAcpSmartFilters() {
 	window.location.assign(url.toString());
 }
 
+let dashifyAcpClearHookBound = false;
+
 function dashifyHookDashifyClearFiltersForAcp() {
+	if (dashifyAcpClearHookBound) {
+		return;
+	}
+
+	dashifyAcpClearHookBound = true;
+
 	document.addEventListener(
 		'click',
 		(event) => {
@@ -180,8 +261,15 @@ function dashifyHookDashifyClearFiltersForAcp() {
 				return;
 			}
 
-			const hasAcpFilters = document.querySelector('.dashify-filters .acp-smartfilters-filter');
-			if (!hasAcpFilters) {
+			const hasSmartFilters = document.querySelector('.dashify-filters .acp-smartfilters-filter');
+			const hasColumnFilters = dashifyHasAcpColumnFilterValues();
+			if (!hasSmartFilters && !hasColumnFilters) {
+				return;
+			}
+
+			dashifyClearAcpColumnFilters();
+
+			if (!hasSmartFilters) {
 				return;
 			}
 

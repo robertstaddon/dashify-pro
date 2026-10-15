@@ -1,0 +1,132 @@
+/**
+ * WordPress Screen Options on Dashify list tables.
+ * The free theme collapses #screen-meta-links to height 0. These rules restore
+ * the buttons and restyle the columns / pagination panel. The form stays
+ * #adv-settings so WordPress and Admin Columns Pro keep saving it.
+ */
+
+#screen-meta-links {
+	height: auto !important;
+	float: none;
+	position: static;
+	margin: 0;
+	align-items: center;
+	gap: 0.25rem;
+	overflow: visible;
+}
+
+.dashify-page-actions #screen-meta-links {
+	flex-shrink: 0;
+}
+
+.dashify-page-actions #screen-meta-links .screen-meta-toggle {
+	float: none;
+	position: static;
+	margin: 0;
+	height: auto;
+}
+
+.dashify-page-actions #screen-meta-links .show-settings {
+	float: none;
+	position: static;
+	top: auto;
+	margin: 0;
+	border: none;
+	border-radius: 8px;
+	background: #e3e3e3;
+	color: #303030;
+	height: auto;
+	min-height: 28px;
+	line-height: 13px;
+	padding: 0.375rem 0.75rem;
+	font-size: 13px;
+	font-weight: 450;
+	box-shadow: none;
+}
+
+.dashify-page-actions #screen-meta-links .show-settings:hover,
+.dashify-page-actions #screen-meta-links .show-settings:focus,
+.dashify-page-actions #screen-meta-links .show-settings.screen-meta-active {
+	background: #d4d4d4;
+	color: #303030;
+	box-shadow: none;
+	outline: none;
+}
+
+#screen-meta {
+	margin: 0.75rem 0 0;
+	border: 1px solid #e3e3e3;
+	border-radius: 0.75rem;
+	background: #fff;
+	color: #303030;
+	box-shadow: none;
+}
+
+#screen-options-wrap,
+#contextual-help-wrap {
+	border: none;
+	background: transparent;
+	padding: 1rem 1.25rem 1.125rem;
+	color: #303030;
+}
+
+#screen-options-wrap fieldset {
+	border: none;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	min-width: 0;
+}
+
+#screen-options-wrap fieldset:last-of-type {
+	margin-bottom: 0;
+}
+
+#screen-options-wrap legend {
+	font-weight: 550;
+	color: #303030;
+	padding: 0;
+}
+
+#screen-options-wrap label {
+	color: #303030;
+	line-height: 1.8;
+}
+
+#screen-options-wrap .screen-per-page {
+	border: 1px solid #e3e3e3;
+	border-radius: 0.5rem;
+	color: #303030;
+	min-height: 28px;
+	padding: 0 0.5rem;
+	box-shadow: none;
+}
+
+#screen-options-wrap .screen-per-page:focus {
+	border-color: #303030;
+	box-shadow: none;
+	outline: none;
+}
+
+#screen-options-apply.button,
+#screen-options-apply.button-primary {
+	margin-left: 0.375rem;
+	border: none;
+	border-radius: 0.5rem;
+	background: #303030;
+	color: #fff;
+	min-height: 28px;
+	line-height: 26px;
+	padding: 0 0.75rem;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+#screen-options-apply.button:hover,
+#screen-options-apply.button:focus,
+#screen-options-apply.button-primary:hover,
+#screen-options-apply.button-primary:focus {
+	background: #1a1a1a;
+	color: #fff;
+	border: none;
+	box-shadow: none;
+}

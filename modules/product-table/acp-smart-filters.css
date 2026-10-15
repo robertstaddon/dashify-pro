@@ -245,3 +245,249 @@
 .dashify-filters .acp-smartfilters__search::after {
 	color: #616161 !important;
 }
+
+/* Column filters (Any Visibility and later ACP filtering controls).
+   The container is the pill. Dashify's [class*="-filter"] rule also matches
+   inner ACP nodes, so those are reset here. */
+
+.dashify-filters .acp-filter-container {
+	float: none;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0;
+	gap: 0.25rem;
+	background: transparent;
+}
+
+.dashify-filters:has(.acp-filter-container .svelte-select.list-open) {
+	overflow: visible;
+}
+
+.dashify-filters .acp-filter-container [class*="-filter"],
+.dashify-filters .acp-filter-container [class*="-filter"]:hover {
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	gap: 0.25rem;
+}
+
+.dashify-filters .acp-filter-container .acp-filter__label {
+	position: absolute !important;
+	left: -10000em !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+}
+
+/* Empty selects have no in-flow text (the placeholder input is absolute and
+   ACP forces a 200px width). Show the label and cover it with the select. */
+
+.dashify-filters .acp-filter-container:has(.svelte-select):not(:has(.svelte-select.-active)) .acp-filter__label {
+	position: static !important;
+	left: auto !important;
+	width: auto !important;
+	height: auto !important;
+	overflow: visible !important;
+	clip: auto !important;
+	color: #303030;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 1.5rem;
+	white-space: nowrap;
+}
+
+.dashify-filters .acp-filter-container .svelte-select {
+	--height: 1.25rem;
+	--padding: 0;
+	--border: none;
+	--border-hover: none;
+	--border-focused: none;
+	--border-radius: 0;
+	--background: transparent;
+	--font-size: inherit;
+	--placeholder-color: #303030;
+	--input-color: #303030;
+	--chevron-width: 0;
+	--chevron-height: 0;
+	--clear-select-width: 16px;
+	--clear-select-color: #303030;
+	--clear-icon-width: 16px;
+	--selected-item-padding: 0;
+	--selected-item-overflow: visible;
+	--value-container-padding: 0;
+	--value-container-overflow: visible;
+	--item-height: 1.75rem;
+	--item-padding: 0 0.25rem;
+	--item-color: #303030;
+	--item-hover-bg: #f6f6f6;
+	--item-hover-color: #303030;
+	--item-is-active-bg: #f0f0f0;
+	--item-is-active-color: #303030;
+	--item-active-background: #f0f0f0;
+	--item-first-border-radius: 0.375rem;
+	--list-border: none;
+	--list-border-radius: 0.75rem;
+	--list-background: #fff;
+	--list-shadow: 0 0.25rem 0.375rem -0.125rem #1a1a1a33;
+	--width: max-content;
+	min-height: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #303030;
+	font-size: inherit !important;
+}
+
+.dashify-filters .acp-filter-container .svelte-select:not(.-active) {
+	position: absolute;
+	inset: 0;
+	width: auto !important;
+	height: auto !important;
+}
+
+.dashify-filters .acp-filter-container .svelte-select.list-open {
+	z-index: 30;
+}
+
+.dashify-filters .acp-filter-container .svelte-select:not(.-active) .value-container,
+.dashify-filters .acp-filter-container .svelte-select:not(.-active) .indicators {
+	opacity: 0;
+}
+
+.dashify-filters .acp-filter-container .svelte-select.-active {
+	position: relative;
+	width: max-content !important;
+	height: 1.25rem !important;
+	font-weight: 550;
+}
+
+.dashify-filters .acp-filter-container .svelte-select .icon.chevron {
+	display: none !important;
+}
+
+.dashify-filters .acp-filter-container .svelte-select .icon.clear-select {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	color: #303030;
+}
+
+.dashify-filters .acp-filter-container .svelte-select .icon.clear-select svg {
+	width: 16px;
+	height: 16px;
+}
+
+.dashify-filters .acp-filter-container .svelte-select .value-container {
+	flex: 0 0 auto !important;
+	width: max-content;
+	gap: 0;
+}
+
+.dashify-filters .acp-filter-container .svelte-select .selected-item {
+	height: auto;
+	line-height: 1.25rem;
+	width: max-content;
+	overflow: visible;
+	color: #303030;
+	white-space: nowrap;
+}
+
+.dashify-filters .acp-filter-container .svelte-select input {
+	border: none !important;
+	box-shadow: none !important;
+	color: #303030 !important;
+	font-size: inherit !important;
+	min-height: 0 !important;
+	height: 100% !important;
+}
+
+.dashify-filters .acp-filter-container .svelte-select input::placeholder {
+	color: #303030;
+	opacity: 1;
+}
+
+.dashify-filters .acp-filter-container .svelte-select-list {
+	border: none !important;
+	border-radius: 0.75rem !important;
+	background: #fff !important;
+	padding: 0.375rem 0.5rem !important;
+	box-shadow: 0 0.25rem 0.375rem -0.125rem #1a1a1a33 !important;
+	width: max-content;
+	min-width: 100%;
+	max-width: 22rem;
+	transform: translateY(4px);
+}
+
+.dashify-filters .acp-filter-container .svelte-select-list .item {
+	width: auto;
+	min-width: 100%;
+	border-radius: 0.375rem;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-searchfield,
+.dashify-filters .acp-filter-container .acp-filter-date-yearly {
+	height: 1.25rem !important;
+	min-height: 0 !important;
+	width: auto;
+	min-width: 8rem;
+	max-width: 16rem;
+	margin: 0;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #303030;
+	font-size: inherit;
+	line-height: 1.25rem;
+	field-sizing: content;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-searchfield.-active,
+.dashify-filters .acp-filter-container .acp-filter-date-yearly.-active,
+.dashify-filters .acp-filter-container:has(.acp-filter-group.-active) {
+	font-weight: 550;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-searchfield::placeholder {
+	color: #303030;
+	opacity: 1;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-group input::placeholder {
+	opacity: 0;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-group {
+	height: 1.25rem !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-group__input {
+	border: none !important;
+}
+
+.dashify-filters .acp-filter-container .acp-filter-group input {
+	height: 1.25rem !important;
+	min-height: 0 !important;
+	width: 7rem;
+	margin: 0;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #303030;
+	font-size: inherit;
+	line-height: 1.25rem;
+}
