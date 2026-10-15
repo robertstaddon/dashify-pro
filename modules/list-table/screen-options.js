@@ -3,15 +3,20 @@
  * Core toggles the panels by #show-settings-link / #contextual-help-link, so the
  * nodes can move without changing #adv-settings.
  */
-const dashifyPlaceScreenOptions = () => {
+const dashifyPlaceScreenOptions = (attempt = 0) => {
 	const links = document.getElementById('screen-meta-links');
 	const actions = document.querySelector('.dashify-page-actions');
 
-	if (!links || !actions || links.parentElement === actions) {
+	if (!links || !actions) {
+		if (attempt < 30) {
+			window.requestAnimationFrame(() => dashifyPlaceScreenOptions(attempt + 1));
+		}
 		return;
 	}
 
-	actions.appendChild(links);
+	if (actions.firstElementChild !== links) {
+		actions.insertBefore(links, actions.firstChild);
+	}
 };
 
 if (document.readyState === 'loading') {

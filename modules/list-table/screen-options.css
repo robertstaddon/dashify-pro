@@ -6,6 +6,8 @@
  */
 
 #screen-meta-links {
+	display: flex;
+	flex-direction: row;
 	height: auto !important;
 	float: none;
 	position: static;
@@ -16,17 +18,26 @@
 }
 
 .dashify-page-actions #screen-meta-links {
-	flex-shrink: 0;
+	flex: 0 0 auto;
+	width: auto;
+	min-width: max-content;
+	height: auto;
 }
 
 .dashify-page-actions #screen-meta-links .screen-meta-toggle {
 	float: none;
 	position: static;
-	margin: 0;
+	width: auto;
 	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+	clip-path: none;
+	white-space: normal;
 }
 
 .dashify-page-actions #screen-meta-links .show-settings {
+	box-sizing: border-box;
 	float: none;
 	position: static;
 	top: auto;
@@ -35,13 +46,15 @@
 	border-radius: 8px;
 	background: #e3e3e3;
 	color: #303030;
-	height: auto;
+	height: 28px;
 	min-height: 28px;
-	line-height: 13px;
-	padding: 0.375rem 0.75rem;
+	max-height: 28px;
+	line-height: 28px;
+	padding: 0 0.75rem;
 	font-size: 13px;
 	font-weight: 450;
 	box-shadow: none;
+	overflow: hidden;
 }
 
 .dashify-page-actions #screen-meta-links .show-settings:hover,
@@ -54,12 +67,43 @@
 }
 
 #screen-meta {
+	display: none;
+}
+
+#screen-meta:has(#screen-options-wrap:not(.hidden)),
+#screen-meta:has(#contextual-help-wrap:not(.hidden)) {
+	display: block;
 	margin: 0.75rem 0 0;
 	border: 1px solid #e3e3e3;
 	border-radius: 0.75rem;
 	background: #fff;
 	color: #303030;
 	box-shadow: none;
+}
+
+.dashify-page-actions #screen-meta-links #show-settings-link {
+	position: relative;
+	width: 28px;
+	min-width: 28px;
+	padding: 0;
+	font-size: 0;
+	line-height: 28px;
+}
+
+.dashify-page-actions #screen-meta-links #show-settings-link::before {
+	content: "\f111";
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 28px;
+	height: 28px;
+	font-family: dashicons;
+	font-size: 18px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 28px;
+	text-align: center;
+	speak: never;
 }
 
 #screen-options-wrap,

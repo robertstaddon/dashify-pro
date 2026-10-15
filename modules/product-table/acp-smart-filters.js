@@ -36,10 +36,11 @@ let dashifyAcpColumnFilterSubmitTimer = 0;
 
 function dashifyScheduleAcpColumnFilterSubmit() {
 	window.clearTimeout(dashifyAcpColumnFilterSubmitTimer);
+	// Svelte writes the hidden input during the click. Wait until that finishes.
 	dashifyAcpColumnFilterSubmitTimer = window.setTimeout(() => {
 		dashifyAcpColumnFilterSubmitTimer = 0;
 		dashifySubmitListTableFilters();
-	}, 0);
+	}, 50);
 }
 
 function dashifyBindAcpColumnFilterSubmit() {
@@ -50,7 +51,7 @@ function dashifyBindAcpColumnFilterSubmit() {
 
 	filters.dataset.dashifyAcpColumnFiltersBound = '1';
 
-	filters.addEventListener('click', (event) => {
+	const dashifyOnAcpColumnFilterChoice = (event) => {
 		const container = event.target.closest('.acp-filter-container');
 		if (!container) {
 			return;
@@ -66,7 +67,10 @@ function dashifyBindAcpColumnFilterSubmit() {
 		}
 
 		dashifyScheduleAcpColumnFilterSubmit();
-	});
+	};
+
+	// Capture runs before Svelte stops the click from bubbling out of the list.
+	filters.addEventListener('click', dashifyOnAcpColumnFilterChoice, true);
 
 	filters.addEventListener('keydown', (event) => {
 		if (event.key !== 'Enter' || !event.target.closest('.acp-filter-container .svelte-select')) {
