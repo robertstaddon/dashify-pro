@@ -1,7 +1,7 @@
 /**
- * Move WordPress Screen Options and Help into Dashify's list-table page header.
- * Core toggles the panels by #show-settings-link / #contextual-help-link, so the
- * nodes can move without changing #adv-settings.
+ * Move WordPress Screen Options into Dashify's list-table page header.
+ * Core toggles the panel by #show-settings-link, so the node can move without
+ * changing #adv-settings. Help stays in the markup and is hidden in CSS.
  */
 const dashifyPlaceScreenOptions = (attempt = 0) => {
 	const links = document.getElementById('screen-meta-links');

@@ -36,6 +36,10 @@
 	white-space: normal;
 }
 
+.dashify-page-actions #contextual-help-link-wrap {
+	display: none;
+}
+
 .dashify-page-actions #screen-meta-links .show-settings {
 	box-sizing: border-box;
 	float: none;
@@ -104,6 +108,11 @@
 	line-height: 28px;
 	text-align: center;
 	speak: never;
+}
+
+.dashify-page-actions #screen-meta-links #show-settings-link::after {
+	content: none;
+	display: none;
 }
 
 #screen-options-wrap,
