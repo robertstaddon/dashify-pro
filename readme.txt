@@ -2,22 +2,55 @@
 Contributors: dashify
 Requires at least: 4.7
 Tested up to: 6.8
-Stable tag: 1.5.27
+Stable tag: 2.0.0
 Requires PHP: 7.0
 
-Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
+A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
 
 == Description ==
 
+Dashify Pro brings a modern design and UI to the WooCommerce admin. Manage, search, and navigate orders faster. Just activate the plugin—no separate free Dashify plugin is required.
+
+This plugin is based on the no-longer-available Dashify and Dashify Pro plugins. It is maintained by Abundant Designs (https://www.abundantdesigns.com). Source: https://github.com/robertstaddon/dashify-pro
+
 ### Features
 
-- **Get the Dashify theme on more WooCommerce pages.** With Dashify Pro, the **product list** and **WooCommerce settings** are also styled. More pages coming soon! [Check out the roadmap for details](https://getdashify.com/roadmap/).
-- **Search for orders from anywhere in the WordPress admin.** Dashify Pro adds a “search orders” button to the WordPress admin toolbar in the backend, allowing you to jump to an order by entering its ID from any admin page. It also shows recent orders so you can jump to those quickly.
-- **Hide specific custom fields in orders and subscriptions.** You can mark custom fields as hidden, and then they won’t show in any order or subscription edit view.
-- **Sort order line items by SKU.** When packing orders with many items, this helps you find items faster if they’re also sorted by SKU in your warehouse or fulfillment center.
-- **Sort order line items by product menu order.** The items in a customer’s order can be sorted the same as they appear in the admin product list “Sorting” view and on the Shop page.
+#### WooCommerce-focused admin menu
+
+- Clear separation of WooCommerce from other WordPress menu items.
+- Orders and other WooCommerce submenu items are easier to find in the main admin menu.
+- Modern navigation style; compatible with Admin Menu Editor.
+- Can be turned off without affecting the rest of Dashify.
+
+#### Orders and subscriptions
+
+- Shopify-like order list and order edit screens.
+- Order trend graphs (total, refunded, completed) and subscription analytics when WooCommerce Subscriptions is active.
+- Next/previous order navigation, status-aware jumps, and a clearer timeline for order notes.
+- Responsive list tables with grouped search and filters.
+
+#### More WooCommerce admin pages
+
+- Product list and WooCommerce settings screens use the same Dashify theme.
+- Screen Options and list-table polish, including Admin Columns Pro bridges where installed.
+
+#### Productivity tools
+
+- Search for orders from the WordPress admin toolbar (ID, customer, email, phone, SKU) with recent orders.
+- Hide specific custom fields on order and subscription edit screens.
+- Sort order line items by SKU or by product menu order.
 
 == Changelog ==
+
+### 2.0.0 (2026-12-03)
+
+#### Breaking changes
+- Dashify Pro is now a standalone plugin that includes the full Dashify admin experience. The separate free Dashify plugin is no longer required and is no longer supported with this release.
+- Before or after upgrading, deactivate and delete the free Dashify plugin (`dashify`). If both remain active, Dashify Pro shows an admin notice and will not load until free Dashify is removed.
+
+#### Improvements
+- Combined the former free Dashify shell (orders, subscriptions, navigation, settings) into Dashify Pro.
+- Removed “Upgrade to Pro” upsell links and dual-plugin feature gates.
 
 ### 1.5.27 (2026-10-21)
 

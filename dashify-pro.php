@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name: Dashify Pro
- * Description: Dashify Pro extends the Dashify theme to the entire WooCommerce admin and adds features like order search from the admin toolbar, the ability to hide custom fields, and more.
- * Version: 1.5.27
+ * Description: A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
+ * Version: 2.0.0
  * Author: Abundant Designs
- * Requires Plugins: dashify, woocommerce
+ * Author URI: https://www.abundantdesigns.com
+ * Plugin URI: https://github.com/robertstaddon/dashify-pro
+ * Requires Plugins: woocommerce
  * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
- * Plugin URI: https://getdashify.com/releases?tab=pro
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,14 +16,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'DASHIFY_PRO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DASHIFY_PRO_FILE', __FILE__ );
+define( 'DASHIFY_BASE_FILE', DASHIFY_PRO_FILE );
+define( 'DASHIFY_PATH', DASHIFY_PRO_PATH );
+define( 'DASHIFY_BASENAME', plugin_basename( DASHIFY_PRO_FILE ) );
 
-$polyfill = WP_PLUGIN_DIR . '/dashify/polyfill.php';
-if ( file_exists( $polyfill ) ) {
-	include_once $polyfill;
+require_once DASHIFY_PRO_PATH . 'polyfill.php';
+
+/**
+ * Free Dashify is still a separate plugin on this site. Loading both would
+ * redeclare Dashify_Base. Ask the admin to remove free Dashify and bail.
+ */
+function dashify_pro_free_plugin_active() {
+	if ( ! function_exists( 'is_plugin_active' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	return is_plugin_active( 'dashify/dashify.php' );
 }
 
+if ( dashify_pro_free_plugin_active() ) {
+	add_action(
+		'admin_notices',
+		static function () {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			echo '<div class="notice notice-error"><p>';
+			echo esc_html(
+				'Dashify Pro 2.0+ includes the Dashify admin experience. Deactivate and delete the free Dashify plugin, then Dashify Pro will load normally.'
+			);
+			echo '</p></div>';
+		}
+	);
+	return;
+}
+
+require_once DASHIFY_PRO_PATH . 'base.php';
+new Dashify_Base();
+
 class Dashify_Pro {
-	const VERSION = '1.5.27';
+	const VERSION = '2.0.0';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
@@ -57,9 +90,6 @@ class Dashify_Pro {
 			'ac/table_scripts/editing',
 			array( $this, 'enqueue_acp_inline_edit_bridge' )
 		);
-
-		require_once DASHIFY_PRO_PATH . 'update.php';
-		new Dashify_Pro_Update();
 
 		require_once DASHIFY_PRO_PATH . 'modules/sortable-sku.php';
 
@@ -205,10 +235,10 @@ class Dashify_Pro {
 	}
 
 	/**
-	 * Enqueues global files to just Dashify Pro pages.
+	 * Enqueues shared Dashify assets on the product list (Pro theme pages).
 	 */
 	public function dashify_pro_additional_globals() {
-		if ( ! in_array( get_current_screen()->id, array( 'edit-product' ) ) ) {
+		if ( ! in_array( get_current_screen()->id, array( 'edit-product' ), true ) ) {
 			return;
 		}
 
@@ -229,4 +259,4 @@ class Dashify_Pro {
 	}
 }
 
-$dashify_pro = new Dashify_Pro();
+new Dashify_Pro();

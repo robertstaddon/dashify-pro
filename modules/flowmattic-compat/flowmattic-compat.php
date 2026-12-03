@@ -22,11 +22,11 @@ class Dashify_Pro_Flowmattic_Compat {
 		}
 
 		if ( 'no' !== get_option( 'dashify_navigation_enabled', 'yes' ) ) {
-			$navigation_css = WP_PLUGIN_DIR . '/dashify/modules/navigation/navigation.css';
+			$navigation_css = DASHIFY_PRO_PATH . 'modules/navigation/navigation.css';
 			if ( file_exists( $navigation_css ) ) {
 				wp_enqueue_style(
 					'dashify_navigation_styles',
-					plugins_url( 'modules/navigation/navigation.css', 'dashify/dashify.php' ),
+					plugins_url( 'modules/navigation/navigation.css', DASHIFY_PRO_FILE ),
 					array(),
 					(string) filemtime( $navigation_css )
 				);

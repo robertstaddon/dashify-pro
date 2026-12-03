@@ -1,14 +1,12 @@
 /**
  * WordPress Screen Options on Dashify list tables.
- * The free theme collapses #screen-meta-links to height 0. These rules restore
- * the buttons and restyle the columns / pagination panel. The form stays
- * #adv-settings so WordPress and Admin Columns Pro keep saving it.
+ * Places and restyles the columns / pagination panel in the Dashify header.
+ * The form stays #adv-settings so WordPress and Admin Columns Pro keep saving it.
  */
 
 #screen-meta-links {
 	display: flex;
 	flex-direction: row;
-	height: auto !important;
 	float: none;
 	position: static;
 	margin: 0;

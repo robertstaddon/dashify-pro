@@ -86,16 +86,3 @@ body #dashify-navigation .wp-menu-image {
 body .dashify-orders-table-header-1:has(.expanded) + .dashify-filters {
 	overflow: visible;
 }
-
-/* WooCommerce order notes: recent WC admin CSS wraps each note in a bordered card. */
-ul.order_notes li .note_content {
-	border: 0 !important;
-	border-radius: 0 !important;
-}
-
-/* Chrome drops a select's label to the bottom when the control is display:flex.
-   Match the 28px height from Dashify's order stylesheet. */
-body select[name="wc_order_action"] {
-	display: inline-block;
-	line-height: 28px;
-}
