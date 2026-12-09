@@ -398,6 +398,20 @@ WooCommerce submenu which we move out of a submenu visually. */
 	transform: scale(1.45);
 	transform-origin: center;
 }
+/*
+ * Unfilled data-URI marks, such as LearnDash, have fill="none" and disappear
+ * as a background image. Drawn inline, they take the menu color and stay at
+ * 16px instead of the Icons Registry scale.
+ */
+#dashify-navigation div.wp-menu-image.svg-icon.monochrome-svg svg {
+	width: 16px;
+	height: 16px;
+	transform: none;
+	fill: currentColor;
+}
+#dashify-navigation div.wp-menu-image.svg-icon.monochrome-svg svg path {
+	fill: currentColor;
+}
 
 /* Compatibility: Rank Math */
 

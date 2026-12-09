@@ -2,7 +2,7 @@
 Contributors: dashify
 Requires at least: 7.2
 Tested up to: 7.2
-Stable tag: 2.0.15
+Stable tag: 2.0.16
 Requires PHP: 7.2.24
 
 A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
@@ -41,6 +41,11 @@ This plugin is based on the no-longer-available Dashify and Dashify Pro plugins.
 - Sort order line items by SKU or by product menu order.
 
 == Changelog ==
+
+### 2.0.16 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: draw unfilled menu SVGs, such as the LearnDash mark, in the menu color. They were invisible as background images because the artwork has no fill.
 
 ### 2.0.15 (2026-12-08)
 

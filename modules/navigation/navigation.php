@@ -331,10 +331,18 @@ HTML;
 				if ( 'none' === $item[6] || 'div' === $item[6] ) {
 					$img = '<br />';
 				} elseif ( str_starts_with( $item[6], 'data:image/svg+xml;base64,' ) ) {
-					$img = '<br />';
-					// The value is base64-encoded data, so esc_attr() is used here instead of esc_url().
-					$img_style = ' style="background-image:url(\'' . esc_attr( $item[6] ) . '\')"';
-					$img_class = ' svg';
+					$monochrome = $this->monochrome_menu_svg( $item[6] );
+					if ( '' !== $monochrome ) {
+						// Unfilled marks (LearnDash) are invisible as a background image.
+						$img       = $monochrome;
+						$img_style = '';
+						$img_class = ' dashicons-before svg-icon monochrome-svg';
+					} else {
+						$img = '<br />';
+						// The value is base64-encoded data, so esc_attr() is used here instead of esc_url().
+						$img_style = ' style="background-image:url(\'' . esc_attr( $item[6] ) . '\')"';
+						$img_class = ' svg';
+					}
 				} elseif ( wp_is_valid_icon_name( $icon_name ) ) {
 					$img       = '<br />';
 					$icon_svg  = wp_get_icon( $icon_name );
@@ -811,6 +819,62 @@ HTML;
 		}
 
 		return $menu_order;
+	}
+
+	/**
+	 * Inline an unfilled data-URI menu SVG so it can take the menu color.
+	 *
+	 * Logos that already paint a fill stay empty so the caller can draw them
+	 * as a background image.
+	 *
+	 * @param string $icon_url Menu icon URL.
+	 * @return string Sanitized SVG markup, or an empty string.
+	 */
+	private function monochrome_menu_svg( $icon_url ) {
+		$prefix = 'data:image/svg+xml;base64,';
+		if ( ! is_string( $icon_url ) || ! str_starts_with( $icon_url, $prefix ) ) {
+			return '';
+		}
+
+		$svg = base64_decode( substr( $icon_url, strlen( $prefix ) ), true );
+		if ( ! is_string( $svg ) || ! preg_match( '/<svg\b[^>]*\bfill=["\']none["\']/i', $svg ) ) {
+			return '';
+		}
+
+		// A shape with its own fill is a logo, not an unfilled mark.
+		if ( preg_match( '/<(?:path|circle|rect|polygon|polyline)\b[^>]*\bfill=["\'](?!none["\'])/i', $svg ) ) {
+			return '';
+		}
+
+		$clean = wp_kses(
+			$svg,
+			array(
+				'svg'  => array(
+					'width'       => true,
+					'height'      => true,
+					'viewbox'     => true,
+					'fill'        => true,
+					'xmlns'       => true,
+					'aria-hidden' => true,
+					'focusable'   => true,
+				),
+				'g'    => array(
+					'id'   => true,
+					'fill' => true,
+				),
+				'path' => array(
+					'id'   => true,
+					'd'    => true,
+					'fill' => true,
+				),
+			)
+		);
+
+		if ( ! is_string( $clean ) || ! str_contains( $clean, '<svg' ) ) {
+			return '';
+		}
+
+		return $clean;
 	}
 
 	private function has_admin_menu_editor_plugin() {
