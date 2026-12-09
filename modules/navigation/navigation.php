@@ -319,10 +319,14 @@ HTML;
 			 * If the string 'none' (previously 'div') is passed instead of a URL, don't output
 			 * the default menu image so an icon can be added to div.wp-menu-image as background
 			 * with CSS. Dashicons and base64-encoded data:image/svg_xml URIs are also handled
-			 * as special cases.
+			 * as special cases. Namespaced icon names are rendered as inline SVG, or leave the
+			 * menu image empty if the icon is not found. Any other value is treated as an image URL.
+			 *
+			 * Matches WordPress 7.2 wp-admin/menu-header.php (without _doing_it_wrong).
 			 */
 			if ( ! empty( $item[6] ) ) {
-				$img = '<img src="' . esc_url( $item[6] ) . '" alt="" />';
+				$img       = '<img src="' . esc_url( $item[6] ) . '" alt="" />';
+				$icon_name = WP_Icons_Registry::get_instance()->get_admin_icon_name_for_dashicon( $item[6] ) ?? $item[6];
 
 				if ( 'none' === $item[6] || 'div' === $item[6] ) {
 					$img = '<br />';
@@ -331,6 +335,18 @@ HTML;
 					// The value is base64-encoded data, so esc_attr() is used here instead of esc_url().
 					$img_style = ' style="background-image:url(\'' . esc_attr( $item[6] ) . '\')"';
 					$img_class = ' svg';
+				} elseif ( wp_is_valid_icon_name( $icon_name ) ) {
+					$img       = '<br />';
+					$icon_svg  = wp_get_icon( $icon_name );
+					if ( '' !== $icon_svg ) {
+						$img       = $icon_svg;
+						$img_class = ' dashicons-before svg-icon';
+						// Keep the original dashicon name so CSS can target icons
+						// such as dashicons-groups after WordPress replaces them with an SVG.
+						if ( str_starts_with( (string) $item[6], 'dashicons-' ) ) {
+							$img_class .= ' ' . sanitize_html_class( $item[6] );
+						}
+					}
 				} elseif ( str_starts_with( $item[6], 'dashicons-' ) ) {
 					$img       = '<br />';
 					$img_class = ' dashicons-before ' . sanitize_html_class( $item[6] );
@@ -366,6 +382,12 @@ HTML;
 				'woocommerce-marketing'                   => 'marketing',
 				'admin.php?page=wc-settings'              => 'settings',
 				'woocommerce-more'                        => 'more',
+				'wc-orders'                               => 'orders',
+				'edit.php?post_type=shop_order'           => 'orders',
+				'wc-admin&path=/customers'                => 'customers',
+				'wc-admin'                                => 'home',
+				'wc-orders--shop_subscription'            => 'subscriptions',
+				'edit.php?post_type=shop_subscription'    => 'subscriptions',
 				'index.php'                               => 'dashboard',
 				'edit.php'                                => 'posts',
 				'upload.php'                              => 'media',
@@ -383,17 +405,45 @@ HTML;
 			);
 
 			$icon = '';
-			foreach ( $has_custom_icon as $slug => $icon_file ) {
-				if ( $item[2] === $slug ) {
-					$icon = '<img src="' . plugins_url( 'icons/' . $icon_file . '.svg', __FILE__ ) . '" width="15" height="18">';
-					break;
+			// AME headings (Content, Site management) keep their default gear.
+			// Never draw it — the heading is the divider.
+			if ( ! str_contains( $class, 'ame-menu-heading-item' ) ) {
+				$slug_candidates = array( $item[2] );
+				if ( str_starts_with( $item[2], 'admin.php?page=' ) ) {
+					$slug_candidates[] = substr( $item[2], strlen( 'admin.php?page=' ) );
+					$slug_candidates[] = html_entity_decode( substr( $item[2], strlen( 'admin.php?page=' ) ), ENT_QUOTES );
 				}
-			}
-			// Use the original menu icon if we don’t have a custom one,
-			// or if they have set a custom icon in a menu editor plugin, use that.
-			$ame_has_custom_icon = str_contains( $class, 'ame-has-custom-image-url' );
-			if ( ( $icon === '' || $ame_has_custom_icon ) && isset( $item[6] ) ) {
-				$icon = "<div class='wp-menu-image$img_class'$img_style aria-hidden='true'>$img</div>";
+
+				foreach ( $has_custom_icon as $slug => $icon_file ) {
+					if ( in_array( $slug, $slug_candidates, true ) ) {
+						$icon = '<img src="' . plugins_url( 'icons/' . $icon_file . '.svg', __FILE__ ) . '" width="16" height="16">';
+						break;
+					}
+				}
+
+				// AME copies often use a custom file slug. Fall back to the visible title.
+				if ( '' === $icon ) {
+					$title_icons = array(
+						'Dashboard' => 'dashboard',
+						'Orders'    => 'orders',
+						'Customers' => 'customers',
+						'More'      => 'more',
+					);
+					$plain_title = trim( wp_strip_all_tags( $item[0] ) );
+					if ( isset( $title_icons[ $plain_title ] ) ) {
+						$icon = '<img src="' . plugins_url( 'icons/' . $title_icons[ $plain_title ] . '.svg', __FILE__ ) . '" width="16" height="16">';
+					}
+				}
+
+				// Prefer a real AME custom icon. An empty or "none" icon must not
+				// replace a Dashify SVG.
+				$item_icon_url       = isset( $item[6] ) ? (string) $item[6] : '';
+				$ame_icon_is_real    = '' !== $item_icon_url && 'none' !== $item_icon_url && 'div' !== $item_icon_url;
+				$ame_has_custom_icon = str_contains( $class, 'ame-has-custom-image-url' )
+					|| str_contains( $class, 'ame-has-custom-dashicon' );
+				if ( $ame_icon_is_real && ( '' === $icon || $ame_has_custom_icon ) ) {
+					$icon = "<div class='wp-menu-image$img_class'$img_style aria-hidden='true'>$img</div>";
+				}
 			}
 
 			if ( $is_separator ) {
@@ -671,11 +721,6 @@ HTML;
 							>';
 							break;
 						}
-					}
-					// If they have a menu editor plugin, the WooCommerce submenu is not
-					// moved to the top level, so we don’t want to show icons for those.
-					if ( $has_admin_menu_editor_plugin ) {
-						$icon = '';
 					}
 
 					if ( ! empty( $menu_hook )

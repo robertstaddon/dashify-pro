@@ -1,9 +1,9 @@
 === Dashify Pro ===
 Contributors: dashify
-Requires at least: 4.7
-Tested up to: 6.8
-Stable tag: 2.0.0
-Requires PHP: 7.0
+Requires at least: 7.2
+Tested up to: 7.2
+Stable tag: 2.0.15
+Requires PHP: 7.2.24
 
 A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
 
@@ -41,6 +41,86 @@ This plugin is based on the no-longer-available Dashify and Dashify Pro plugins.
 - Sort order line items by SKU or by product menu order.
 
 == Changelog ==
+
+### 2.0.15 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: draw the Divi logo smaller so the full circle fits in the menu icon slot.
+
+### 2.0.14 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: enlarge the Divi logo, show the LiteSpeed icon font without requiring the generic menu class, and paint WPML’s globe on the icon itself.
+
+### 2.0.13 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: show the AffiliateWP, Divi, and LiteSpeed icon fonts in front of the generic cog, and use WPML’s globe for its menu item.
+
+### 2.0.12 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: show the AffiliateWP, Divi, and LiteSpeed icon fonts, and fit background logos such as Novamira and Site Kit inside the icon slot.
+
+### 2.0.11 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: draw the Forms, Clarity, Site Kit, oopspam, and Jetpack logos in black so they match the light menu.
+
+### 2.0.10 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: draw menu icons in a 16px slot and drop the extra right margin on WordPress menu images so they line up with Dashify’s icons.
+
+### 2.0.9 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: scale only WordPress Icons Registry SVGs. Plugin logos stay at 18px without per-plugin rules, and Clarity, Site Kit, and oopspam use the normal dashicon size.
+
+### 2.0.8 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: stop scaling dashicon glyphs that already fill the menu slot, such as Forms, dFlip Books, Divi, Jetpack, and LiteSpeed. Padded icons stay at the larger size.
+
+### 2.0.7 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: keep menu icons visible when a row is focused or pressed, including a right-click on Settings or Pages.
+
+### 2.0.6 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: keep the larger scale on padded WordPress icons, and leave full-bleed plugin logos such as Novamira, Complianz, and ACF at the 18px slot.
+
+### 2.0.5 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: scale every WordPress and plugin menu icon in the Dashify slot, so padded dashicons and plugin logos match Dashify’s own icons.
+
+### 2.0.4 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: draw the white Complianz and Novamira logos in black, and scale the WordPress groups dashicon so it matches the other menu icons.
+
+### 2.0.3 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: draw Icons Registry SVGs, dashicons, and custom menu images in the same 18px slot as Dashify’s own icons.
+
+### 2.0.2 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: hide the gear icon on Admin Menu Editor headings such as Content and Site management.
+- Admin navigation: show Dashboard, Orders, Customers, and More icons when Admin Menu Editor stores those items as `admin.php?page=` copies or with an empty icon.
+
+### 2.0.1 (2026-12-08)
+
+#### Bug fixes
+- Admin navigation: restore icons for Orders, Customers, More, and other WooCommerce items when Admin Menu Editor Pro promotes them to the top level.
+- Admin navigation: render WordPress 7.2 Icons Registry / inline SVG icons in the Dashify menu (core styles `#adminmenu`, which Dashify hides).
+
+#### Improvements
+- Requires WordPress 7.2+ and PHP 7.2.24+. Removed legacy polyfills for older WordPress versions.
 
 ### 2.0.0 (2026-12-03)
 

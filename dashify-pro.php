@@ -2,10 +2,12 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
- * Version: 2.0.0
+ * Version: 2.0.15
  * Author: Abundant Designs
  * Author URI: https://www.abundantdesigns.com
  * Plugin URI: https://github.com/robertstaddon/dashify-pro
+ * Requires at least: 7.2
+ * Requires PHP: 7.2.24
  * Requires Plugins: woocommerce
  * Update URI: https://manage.abundantdesigns.com/wp-json/update-server/dashify-pro/
  */
@@ -19,8 +21,6 @@ define( 'DASHIFY_PRO_FILE', __FILE__ );
 define( 'DASHIFY_BASE_FILE', DASHIFY_PRO_FILE );
 define( 'DASHIFY_PATH', DASHIFY_PRO_PATH );
 define( 'DASHIFY_BASENAME', plugin_basename( DASHIFY_PRO_FILE ) );
-
-require_once DASHIFY_PRO_PATH . 'polyfill.php';
 
 /**
  * Free Dashify is still a separate plugin on this site. Loading both would

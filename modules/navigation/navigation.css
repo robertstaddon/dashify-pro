@@ -167,8 +167,18 @@
 #dashify-navigation a:focus {
 	box-shadow: none;
 }
-#dashify-navigation a:focus::after {
+/*
+ * The link’s ::after stretches across the whole row so the icon is clickable,
+ * but the link is a stacking context above its sibling icon. A background on
+ * that layer covers Settings, Pages, and the other Dashify icons while the
+ * link is focused (right-click, keyboard). Paint the highlight on the row.
+ */
+#dashify-navigation li:has(> .dashify-menu-icon-title-container > a:is(:focus, :active)),
+#dashify-navigation li:has(> .dashify-menu-icon-title-chevron-container a:is(:focus, :active)) {
 	background-color: #f1f1f1;
+}
+#dashify-navigation a:is(:focus, :active)::after {
+	background-color: transparent;
 	z-index: -1;
 	border-radius: 0.5rem;
 }
@@ -232,15 +242,161 @@ WooCommerce submenu which we move out of a submenu visually. */
 	margin: 2.5rem 0 0.5rem 0;
 	padding: 0;
 }
+#dashify-navigation div.wp-menu-image,
 #dashify-navigation div.wp-menu-image::before {
 	padding: 0;
 	color: #303030;
 }
 #dashify-navigation .wp-menu-image,
-#dashify-navigation .wp-menu-image img {
-	width: 15px;
-	height: 15px;
+#dashify-navigation .wp-menu-image img,
+#dashify-navigation .dashify-menu-icon-title-container > img:not(.dashify-menu-chevron) {
+	width: 16px;
+	height: 16px;
 	margin-right: 0.1rem;
+}
+#dashify-navigation div.wp-menu-image {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+/* WordPress 7.2 Icons Registry SVGs (core scopes these to #adminmenu, which we hide). */
+#dashify-navigation div.wp-menu-image.svg-icon {
+	display: flex;
+	align-items: center;
+	overflow: visible;
+}
+#dashify-navigation div.wp-menu-image.svg-icon::before {
+	content: none;
+	display: none;
+	width: 0;
+	height: 0;
+	flex: 0 0 0;
+	padding: 0;
+}
+#dashify-navigation div.wp-menu-image.svg-icon svg {
+	flex: none;
+	margin: auto;
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+}
+#dashify-navigation div.wp-menu-image.dashicons-before:not(.svg-icon)::before {
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	font-size: 16px;
+	line-height: 1;
+}
+/*
+ * Data-URI logos are background images. WordPress sizes those backgrounds on
+ * #adminmenu, which Dashify hides, so the artwork was clipped by the 16px slot.
+ */
+#dashify-navigation div.wp-menu-image.svg {
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+}
+/*
+ * AffiliateWP, Divi, and LiteSpeed leave the menu icon empty, then replace the
+ * generic dashicon with an icon font. WordPress 7.2 draws that dashicon as the
+ * cog SVG and Dashify hides its ::before, so the font has to be shown and the
+ * cog removed. Divi's own rule also forces a 30px glyph.
+ */
+#dashify-navigation #toplevel_page_affiliate-wp .wp-menu-image::before {
+	font-family: "affwp-dashicons" !important;
+	content: "\e000";
+	display: block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	font-weight: normal;
+	font-style: normal;
+	line-height: 1;
+}
+#dashify-navigation #toplevel_page_litespeed .wp-menu-image::before,
+#dashify-navigation .toplevel_page_litespeed .wp-menu-image::before,
+#dashify-navigation #toplevel_page_lscache-settings .wp-menu-image::before,
+#dashify-navigation .toplevel_page_lscache-settings .wp-menu-image::before {
+	font-family: "litespeedfont" !important;
+	content: "\e900" !important;
+	display: block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	font-weight: normal;
+	font-style: normal;
+	line-height: 1;
+}
+/*
+ * Divi's circle sits in the middle of a 1024-unit em (about 62% of the font
+ * size). 22px keeps the whole circle inside the 16px slot.
+ */
+#dashify-navigation #toplevel_page_et_divi_options .wp-menu-image::before {
+	font-family: ETlogos;
+	content: "\E900";
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	overflow: hidden;
+	font-weight: normal;
+	font-style: normal;
+	line-height: 1;
+	width: 16px !important;
+	height: 16px !important;
+	font-size: 22px !important;
+	margin: 0 !important;
+}
+#dashify-navigation #toplevel_page_affiliate-wp .wp-menu-image.svg-icon svg,
+#dashify-navigation #toplevel_page_litespeed .wp-menu-image.svg-icon svg,
+#dashify-navigation .toplevel_page_litespeed .wp-menu-image.svg-icon svg,
+#dashify-navigation #toplevel_page_lscache-settings .wp-menu-image.svg-icon svg,
+#dashify-navigation .toplevel_page_lscache-settings .wp-menu-image.svg-icon svg,
+#dashify-navigation #toplevel_page_et_divi_options .wp-menu-image.svg-icon svg,
+#dashify-navigation #toplevel_page_tm-menu-main .wp-menu-image.svg-icon svg,
+#dashify-navigation .toplevel_page_tm-menu-main .wp-menu-image.svg-icon svg {
+	display: none;
+}
+/*
+ * WPML does not register a site-menu icon. icon16.png is the globe it uses
+ * for the network menu. Paint it on ::before so the hidden cog cannot cover it.
+ */
+#dashify-navigation #toplevel_page_tm-menu-main .wp-menu-image::before,
+#dashify-navigation .toplevel_page_tm-menu-main .wp-menu-image::before {
+	content: "";
+	display: block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background-image: url("/wp-content/plugins/sitepress-multilingual-cms/res/img/icon16.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	filter: brightness(0);
+}
+/*
+ * These plugin logos are white or colored for the dark admin menu.
+ * Draw them black on the light navigation.
+ */
+#dashify-navigation #toplevel_page_complianz .wp-menu-image,
+#dashify-navigation #toplevel_page_novamira-connect .wp-menu-image,
+#dashify-navigation #toplevel_page_gf_edit_forms .wp-menu-image,
+#dashify-navigation #toplevel_page_microsoft-clarity .wp-menu-image,
+#dashify-navigation #toplevel_page_googlesitekit-dashboard .wp-menu-image,
+#dashify-navigation #toplevel_page_wp_oopspam_settings_page .wp-menu-image,
+#dashify-navigation #toplevel_page_jetpack .wp-menu-image {
+	filter: brightness(0);
+}
+/*
+ * Icons Registry SVGs are drawn on a 24px grid with empty space inside the
+ * art, so they are scaled to match the 16px slot. Plugin logos and other
+ * images already include their own canvas, full-bleed or not, and stay at 16px.
+ */
+#dashify-navigation div.wp-menu-image.svg-icon svg {
+	transform: scale(1.45);
+	transform-origin: center;
 }
 
 /* Compatibility: Rank Math */
@@ -306,19 +462,17 @@ li#toplevel_page_woocommerce .wp-menu-image {
 	cursor: auto;
 }
 
-.ame-menu-heading-item .wp-menu-image {
+#dashify-navigation .ame-menu-heading-item .wp-menu-image,
+#dashify-navigation .ame-menu-heading-item .wp-menu-image.svg-icon {
 	display: none;
 }
 
 /* Give custom icons more space so that they’re more likely to match our
 default icon sizes. */
-#dashify-navigation .ame-has-custom-image-url .wp-menu-image {
-	width: 20px;
-	height: 20px;
-}
+#dashify-navigation .ame-has-custom-image-url .wp-menu-image,
 #dashify-navigation .ame-has-custom-image-url .wp-menu-image img {
-	width: 20px;
-	height: 20px;
+	width: 16px;
+	height: 16px;
 }
 #dashify-navigation:has(.ame-has-custom-image-url) .dashify-menu-icon-title-container > img {
 	margin-left: 0.1rem;

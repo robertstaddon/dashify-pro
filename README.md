@@ -6,9 +6,9 @@ This plugin is based on the no-longer-available Dashify and Dashify Pro plugins.
 
 ## Requirements
 
-- WordPress 4.7+
+- WordPress 7.2+
 - WooCommerce
-- PHP 7.0+
+- PHP 7.2.24+
 
 ## Installation
 
