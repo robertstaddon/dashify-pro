@@ -255,7 +255,8 @@ ul.subsubsub li a:focus {
 div.wrap.woocommerce:has(.wc_input_table),
 div.wrap.woocommerce:has(.wc-shipping-zones),
 div.wrap.woocommerce:has(.wc-shipping-zone-methods),
-div.wrap.woocommerce:has(.wc_gateways) {
+div.wrap.woocommerce:has(.wc_gateways),
+div.wrap.woocommerce:has(h2 a[href*="tab=shipping"][href*="zone_id="]) {
 	max-width: 100rem;
 }
 
