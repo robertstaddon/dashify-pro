@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dashify Pro
  * Description: A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
- * Version: 2.0.18
+ * Version: 2.0.19
  * Author: Abundant Designs
  * Author URI: https://www.abundantdesigns.com
  * Plugin URI: https://github.com/robertstaddon/dashify-pro
