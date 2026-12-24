@@ -2,7 +2,7 @@
 Contributors: dashify
 Requires at least: 7.2
 Tested up to: 7.2
-Stable tag: 2.0.16
+Stable tag: 2.0.17
 Requires PHP: 7.2.24
 
 A modern WooCommerce admin experience—orders, products, settings, navigation, order search, and more in one plugin.
@@ -41,6 +41,12 @@ This plugin is based on the no-longer-available Dashify and Dashify Pro plugins.
 - Sort order line items by SKU or by product menu order.
 
 == Changelog ==
+
+### 2.0.17 (2026-12-24)
+
+#### Improvements
+- Order and subscription edit screens: allow about 200 extra pixels of width on large displays so the main column is less cramped.
+- Order notes: keep the Enhanced Order Notes template picker compact and right-aligned instead of stretching it across the Timeline box.
 
 ### 2.0.16 (2026-12-08)
 

@@ -13,7 +13,7 @@
 
 .wrap {
 	margin: 0 auto !important;
-	max-width: 68rem;
+	max-width: 80.5rem;
 	padding-left: 1.5rem !important;
 	padding-right: 1.5rem !important;
 }
@@ -642,6 +642,13 @@ div.add_note {
 
 div.add_note p {
 	text-align: right;
+}
+
+/* Enhanced Order Notes stretches this picker across the Timeline box. */
+div.add_note #rdwceon_order_note_template,
+div.add_note #rdwceon_order_note_template + .select2-container {
+	width: 16rem !important;
+	max-width: 100% !important;
 }
 
 textarea#add_order_note {
